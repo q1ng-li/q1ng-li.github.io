@@ -6,17 +6,31 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="序现在我希望自己能够独立审计一套源码，顺便简单学习一下开发的知识。 代码审计首先拿到源码先分析分析目录结构。（AI一把梭出来的）    目录名 作用描述 审计重点 (Audit Focus)    admin&#x2F; 后台管理模块代码 检查 鉴权逻辑（是否所有文件都判断了管理员 Session）、未授权访问、后台 SQL 注入。   data&#x2F; 数据存储与配置 config.php（数据库账号密码）、i">
+    <meta name="description" content="序现在我希望自己能够独立审计一套源码，顺便简单学习一下开发的知识。 代码审计bluecms首先拿到源码先分析分析目录结构。（AI一把梭出来的）    目录名 作用描述 审计重点 (Audit Focus)    admin&#x2F; 后台管理模块代码 检查 鉴权逻辑（是否所有文件都判断了管理员 Session）、未授权访问、后台 SQL 注入。   data&#x2F; 数据存储与配置 config.php（数据库">
 <meta property="og:type" content="article">
-<meta property="og:title" content="bluecms代码审计">
+<meta property="og:title" content="cms代码审计">
 <meta property="og:url" content="https://q1ng-li.github.io/2026/03/10/blog18/index.html">
 <meta property="og:site_name" content="q1ng">
-<meta property="og:description" content="序现在我希望自己能够独立审计一套源码，顺便简单学习一下开发的知识。 代码审计首先拿到源码先分析分析目录结构。（AI一把梭出来的）    目录名 作用描述 审计重点 (Audit Focus)    admin&#x2F; 后台管理模块代码 检查 鉴权逻辑（是否所有文件都判断了管理员 Session）、未授权访问、后台 SQL 注入。   data&#x2F; 数据存储与配置 config.php（数据库账号密码）、i">
+<meta property="og:description" content="序现在我希望自己能够独立审计一套源码，顺便简单学习一下开发的知识。 代码审计bluecms首先拿到源码先分析分析目录结构。（AI一把梭出来的）    目录名 作用描述 审计重点 (Audit Focus)    admin&#x2F; 后台管理模块代码 检查 鉴权逻辑（是否所有文件都判断了管理员 Session）、未授权访问、后台 SQL 注入。   data&#x2F; 数据存储与配置 config.php（数据库">
 <meta property="og:locale" content="ch_CN">
 <meta property="og:image" content="https://q1ng-li.github.io/images/4a9da84639c4a62b204d9653d1f09e7e-1773234548212-1.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20260317200930940.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261027211357546.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261027212550138.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023151235754.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023160826819.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023161701026.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023163955587.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026103133111.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026103331977.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026103431565.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026102832429.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026170554043.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026170316872.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026195202574.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026194844246.png">
 <meta property="article:published_time" content="2026-03-10T09:36:00.000Z">
-<meta property="article:modified_time" content="2026-03-24T12:37:16.636Z">
+<meta property="article:modified_time" content="2026-10-27T13:33:02.259Z">
 <meta property="article:author" content="q1ng">
 <meta property="article:tag" content="php代码审计">
 <meta name="twitter:card" content="summary">
@@ -40,7 +54,7 @@
         
     
     <!-- title -->
-    <title>bluecms代码审计</title>
+    <title>cms代码审计</title>
     <!-- styles -->
     
 <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
@@ -135,20 +149,20 @@
     <div id="share" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/03/10/blog18/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/03/10/blog18/&text=bluecms代码审计"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/03/10/blog18/&is_video=false&description=bluecms代码审计"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=bluecms代码审计&body=Check out this article: https://q1ng-li.github.io/2026/03/10/blog18/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/03/10/blog18/&name=bluecms代码审计&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/03/10/blog18/&text=cms代码审计"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/03/10/blog18/&is_video=false&description=cms代码审计"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=cms代码审计&body=Check out this article: https://q1ng-li.github.io/2026/03/10/blog18/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/03/10/blog18/&name=cms代码审计&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#bluecms"><span class="toc-number">2.0.1.</span> <span class="toc-text">bluecms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%83%A8%E5%88%86Cookie-%E9%89%B4%E6%9D%83%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%EF%BC%88%E5%8F%82%E8%80%83%EF%BC%89"><span class="toc-number">2.0.1.1.</span> <span class="toc-text">部分Cookie 鉴权逻辑漏洞（参考）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.1.2.</span> <span class="toc-text">sql注入</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%86%8A%E6%B5%B7cms"><span class="toc-number">2.0.2.</span> <span class="toc-text">熊海cms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.0.2.1.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-to-rce-%E9%81%97%E6%86%BE"><span class="toc-number">2.0.2.2.</span> <span class="toc-text">二次注入 to rce  (遗憾)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.2.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">2.0.2.4.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.0.2.5.</span> <span class="toc-text">任意文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E"><span class="toc-number">2.0.2.6.</span> <span class="toc-text">逻辑漏洞</span></a></li></ol></li></ol></li></ol></li></ol>
     </div>
   </span>
 </div>
@@ -160,7 +174,7 @@
   <header>
     
     <h1 class="posttitle" itemprop="name headline">
-        bluecms代码审计
+        cms代码审计
     </h1>
 
 
@@ -188,7 +202,7 @@
 
   <div class="content" itemprop="articleBody">
     <h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p>现在我希望自己能够独立审计一套源码，顺便简单学习一下开发的知识。</p>
-<h1 id="代码审计"><a href="#代码审计" class="headerlink" title="代码审计"></a>代码审计</h1><p>首先拿到源码先分析分析目录结构。（AI一把梭出来的）</p>
+<h1 id="代码审计"><a href="#代码审计" class="headerlink" title="代码审计"></a>代码审计</h1><h3 id="bluecms"><a href="#bluecms" class="headerlink" title="bluecms"></a>bluecms</h3><p>首先拿到源码先分析分析目录结构。（AI一把梭出来的）</p>
 <table>
 <thead>
 <tr>
@@ -249,8 +263,7 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">$code = @$_GET[&#x27;code&#x27;];<br><br>parse_str(_authcode($code, &#x27;DECODE&#x27;, UC_KEY), $get);  //_authcode就是一个加密函数<br></code></pre></td></tr></table></figure>
 
 <p>这个套路在Lilctf2025中出现过，题目泄露了源码，而恰好泄露了uc_key,而又恰好action中存在download_sql，那么利用这个条件就可以下载到sql文件。</p>
-<p>部分Cookie 鉴权逻辑漏洞（参考）</p>
-<p>1.纯id,只需要修改id就更改了用户</p>
+<h4 id="部分Cookie-鉴权逻辑漏洞（参考）"><a href="#部分Cookie-鉴权逻辑漏洞（参考）" class="headerlink" title="部分Cookie 鉴权逻辑漏洞（参考）"></a>部分Cookie 鉴权逻辑漏洞（参考）</h4><p>1.纯id,只需要修改id就更改了用户</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">$uid = $_COOKIE[&#x27;blue_user_id&#x27;];<br>$user_info = $db-&gt;getone(&quot;SELECT * FROM &quot;.table(&#x27;user&#x27;).&quot; WHERE user_id = $uid&quot;);<br></code></pre></td></tr></table></figure>
 
 <p>2.状态值明文硬编码</p>
@@ -265,7 +278,142 @@
 <p>不过do_reg函数中没有对html进行过滤，可以触发xss(前端邮箱验证可以直接绕过)</p>
 <p><img src="/./images/image-20260317200930940.png" alt="image-20260317200930940"></p>
 <p>接下来是do_add_news,没有发现明显漏洞存在。</p>
-<p>接下来看到seay中的自动审计结果，没有想法就跟着工具来。seay上说$ad &#x3D; $db-&gt;getone(“SELECT * FROM “.table(‘ad’).” WHERE ad_id &#x3D;”.$ad_id);存在sql注入，我们看一下上下文，ad_id这个参数是get传来的，仅仅过滤了空格，同时上文中包含了&#x2F;include&#x2F;common.inc.php，我们看看这个配置文件，似乎只是一些参数定义，其中$db是mysql的对象，看看mysql类中的getone函数的实现，看到getone函数内部还调用了query函数，query中再看看</p>
+<h4 id="sql注入"><a href="#sql注入" class="headerlink" title="sql注入"></a>sql注入</h4><ul>
+<li>ann.php  99行</li>
+</ul>
+<p><code>$db-&gt;query(&quot;UPDATE &quot;.table(&#39;ann&#39;).&quot; SET click = click+1 WHERE ann_id = &quot;.$ann_id);</code></p>
+<p>而intval($_REQUEST[‘ann_id’]，对ann_id作了校验</p>
+<ul>
+<li>comment.php</li>
+</ul>
+<p>未对user_id作校验  </p>
+<p><img src="/./images/image-20261027211357546.png" alt="image-20261027211357546"></p>
+<p>由于这里 <code>$_SESSION[&#39;user_id&#39;]</code> 传参，这里涉及一个知识点</p>
+<blockquote>
+<p><strong>PHP 的 Session 机制是基于 Cookie 的</strong>：标准的 PHP Session 工作流程是：</p>
+<ul>
+<li>用户登录成功后，服务器生成一个唯一的 Session ID（如 <code>abc123xyz</code>）。</li>
+<li>服务器通过响应头 <code>Set-Cookie: PHPSESSID=abc123xyz</code> 发给浏览器。</li>
+<li>浏览器后续的每次请求，都会在请求头带上 <code>Cookie: PHPSESSID=abc123xyz</code>。</li>
+<li>PHP 接收到请求后，根据 <code>PHPSESSID</code> 找到服务器上对应的 Session 文件，从而恢复出 <code>$_SESSION</code> 数组。</li>
+</ul>
+</blockquote>
+<p><img src="/./images/image-20261027212550138.png" alt="image-20261027212550138"></p>
+<p>即此处也不满足用户自定义输入的要求</p>
+<ul>
+<li><p>user.php  797行   77行</p>
+</li>
+<li><p>include&#x2F;payment&#x2F;alipay&#x2F;return_url.php  17行</p>
+</li>
+</ul>
+<p><code>$order = $db-&gt;query(&quot;SELECT user_id, value FROM &quot;.table(&#39;card_order&#39;).&quot; WHERE id=$id&quot;);</code>跟进数据流发现没有对id这个参数作校验</p>
+<h3 id="熊海cms"><a href="#熊海cms" class="headerlink" title="熊海cms"></a>熊海cms</h3><p>先了解目录结构</p>
+<p><img src="/./images/image-20261023151235754.png" alt="image-20261023151235754"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">admin         --管理后台文件夹<br>css           --存放css的文件夹<br>files         --存放页面的文件夹<br>images        --存放图片的文件夹<br>inc           --存放网站配置文件的文件夹<br>install       --网站进行安装的文件夹<br>seacmseditor  --编辑器文件夹<br>template      --模板文件夹<br>upload        --上传功能文件夹<br>index.php     --网站首页<br></code></pre></td></tr></table></figure>
+
+<p>首先粗略的审计一遍，将源码丢给seay自动审计，目的是拿到sink点</p>
+<h4 id="sql注入-1"><a href="#sql注入-1" class="headerlink" title="sql注入"></a>sql注入</h4><ul>
+<li><p>&#x2F;files&#x2F;software.php   存在sql注入  是数字型</p>
+</li>
+<li><p>admin&#x2F;files&#x2F;adset.php  14行</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">$query = &quot;UPDATE adword SET  ad1=&#x27;$ad1&#x27;, ad2=&#x27;$ad2&#x27;,ad3=&#x27;$ad3&#x27;,date=now()&quot;;<br></code></pre></td></tr></table></figure>
+
+<p>我们往前跟踪参数，<code>$ad1=addslashes($_POST[&#39;ad1&#39;]);</code>   addslashes函数对单引号作过滤了。当然。后续可以考虑宽字节注入，不过第一遍先初筛</p>
+<blockquote>
+<p><strong>addslashes</strong> ( string <code>$str</code> ) : string</p>
+<p>返回字符串，该字符串为了数据库查询语句等的需要在某些字符前加上了反斜线。这些字符是单引号（*’<em>）、双引号（</em>“<em>）、反斜线（</em>*）与 NUL（**<code>NULL</code>** 字符）</p>
+</blockquote>
+<ul>
+<li>admin&#x2F;files&#x2F;editcolumn.php  58行</li>
+</ul>
+<p><code>UPDATE navclass SET name=&#39;$name&#39;,...</code> 发现name参数从GET传参后没有作任何校验</p>
+<p>不过接下来有个问题，editcolumn.php对应的参数是什么？在admin&#x2F;index.php</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;?php<br>//单一入口模式<br>error_reporting(0); //关闭错误显示<br>$file=addslashes($_GET[&#x27;r&#x27;]); //接收文件名<br>$action=$file==&#x27;&#x27;?&#x27;index&#x27;:$file; //判断为空或者等于index<br>include(&#x27;files/&#x27;.$action.&#x27;.php&#x27;); //载入相应文件<br>?&gt;<br></code></pre></td></tr></table></figure>
+
+<p>可以成功报错，接下来就是尝试拼接sql语句来达到sql注入；不过遇到一点问题，原因是这条sql查询语句是多行显示的，并不能通过–+等去闭合;</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">$query = &quot;UPDATE nav SET <br>name=&#x27;$name&#x27;,<br>keywords=&#x27;$keywords&#x27;,<br>description=&#x27;$description&#x27;,<br>xs=&#x27;$xs&#x27;,<br>px=&#x27;$px&#x27;,<br>content=&#x27;$content&#x27;,<br>date=now()<br>WHERE id=&#x27;$id&#x27;&quot;;<br></code></pre></td></tr></table></figure>
+
+<p>一开始尝试通过前后的&#x2F;*  *&#x2F; 来闭合，但是却忘记这是update语句（如果是select 可以尝试），这里最简单的就是报错注入</p>
+<p><img src="/./images/image-20261023160826819.png" alt="image-20261023160826819"></p>
+<p>同样的在这个php文件中第9行的语句才是经典的sqlilab <code>$query = &quot;SELECT * FROM nav WHERE id=&#39;$id&#39;&quot;;</code></p>
+<p>对于update这个语句有回显得靠mysql_error()，不回显可以时间盲注</p>
+<ul>
+<li>admin&#x2F;files&#x2F;editlink.php 同理</li>
+<li>admin&#x2F;files&#x2F;newlink.php 24行</li>
+</ul>
+<p><code>$query = &quot;INSERT INTO link (name,url,mail,jieshao,xs,date) VALUES (&#39;$name&#39;,&#39;$url&#39;,&#39;$mail&#39;,&#39;jieshao&#39;,&#39;xs&#39;,now())&quot;;</code></p>
+<p>insert 语句，换汤不换药。</p>
+<p><img src="/./images/image-20261023161701026.png" alt="image-20261023161701026"></p>
+<p>好了，sql注入·大概如此，现在回头看看存在addslashes转义的语句，如果想实现宽字节注入，得满足数据库的编码采用 GBK。但我们只有源码，无法得知服务器那边的数据库设置，黑盒测试就完了</p>
+<p>失败了，但是我们可以去改数据库的设置</p>
+<p><img src="/./images/image-20261023163955587.png" alt="image-20261023163955587"></p>
+<p>不过遗憾的是我修改后仍然没有成功，说明利用条件还是比较苛刻的</p>
+<p>以下的经过测试也没有成功，不过后续也是一个思路</p>
+<blockquote>
+<p>默认情况下，PHP 指令 magic_quotes_gpc 为 on，对所有的 GET、POST 和 COOKIE 数据自动运行 addslashes()。不要对已经被 magic_quotes_gpc 转义过的字符串使用 addslashes()，因为这样会导致双层转义。遇到这种情况时可以使用函数 get_magic_quotes_gpc() 进行检测。  </p>
+</blockquote>
+<ul>
+<li>install&#x2F;index.php   11行</li>
+</ul>
+<p>这里对user的输入无任何校验</p>
+<p><img src="/./images/image-20261026103133111.png" alt="image-20261026103133111"></p>
+<p>而后续又对user这个字段进行查询，我们可以看到63行</p>
+<p><img src="/./images/image-20261026103331977.png" alt="image-20261026103331977"></p>
+<p><img src="/./images/image-20261026103431565.png" alt="image-20261026103431565"></p>
+<p><img src="/./images/image-20261026102832429.png" alt="image-20261026102832429"></p>
+<h4 id="二次注入-to-rce-遗憾"><a href="#二次注入-to-rce-遗憾" class="headerlink" title="二次注入 to rce  (遗憾)"></a>二次注入 to rce  (遗憾)</h4><p>一般二次注入存在于这样的场景，前台登录或者注册等功能将恶意代码存储在数据库中，后台当对该恶意代码执行查询时，往往会执行恶意的sql语句</p>
+<p>我审计代码发现存在二次注入进而rce的操作</p>
+<p> sink点是289行</p>
+<p><img src="/./images/image-20261026170554043.png" alt="image-20261026170554043"></p>
+<p>成功插入数据库</p>
+<p>然后在files&#x2F;content.php 存在这样的代码<code>&lt;?php echo $content[&#39;content&#39;]?&gt;</code></p>
+<p><img src="/./images/image-20261026170316872.png" alt="image-20261026170316872"></p>
+<p>很遗憾失败了。上述效果图是我将echo改为eval后成功执行的，嘻嘻嘻；当然，我想过echo不能执行语句，那么我通过拼接，即<code>?&gt;&lt;?php system(&#39;id&#39;);?&gt;</code>  ;很遗憾还是失败了，原因是echo只是输出变量的值，并不会把输出内容重新交给 PHP 解析器执行；而eval则会交给php解析器。所以这是一次遗憾的操作</p>
+<blockquote>
+<p>这里声明：php中 eval不是函数，是一个语言构造器</p>
+<p>普通函数可以通过变量调用</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;?php<br><br>$func = &#x27;strlen&#x27;;<br><br>echo $func(&#x27;hello&#x27;);<br></code></pre></td></tr></table></figure>
+
+
+</blockquote>
+<p><code>eval</code> 不能这样调用更遗憾的是源码中没有eval这样的危险语句</p>
+<h4 id="二次注入"><a href="#二次注入" class="headerlink" title="二次注入"></a>二次注入</h4><p>总感觉有二次注入，但我没找到，ai大人一分钟搞定，来复现下</p>
+<ul>
+<li>files&#x2F;submit.php  </li>
+<li>admin&#x2F;files&#x2F;reply.php:42</li>
+</ul>
+<p>数据流   $content&#x3D;$_POST[‘content’];    —&gt;  $content&#x3D; addslashes(strip_tags($content));  —&gt;  “INSERT INTO interaction (type,xs,cid,name,mail,url,touxiang,shebei,ip,content,tz,date) VALUES (‘$type’,’$xs’,’$cid’,’$name’,’$mail’,’$url’,’$touxiang’,’$shebei’,’$ip’,’$content’,’$tz’,now())”;</p>
+<p>可以看到，在submit.php 中对$content进行过滤，但脏数据已经存储在数据库中;而在replay.php中的update语句里的$content未经过任何校验。</p>
+<p><img src="/./images/image-20261026195202574.png" alt="image-20261026195202574"></p>
+<p><img src="/./images/image-20261026194844246.png" alt="image-20261026194844246"></p>
+<h4 id="文件上传"><a href="#文件上传" class="headerlink" title="文件上传"></a>文件上传</h4><ul>
+<li>files&#x2F;inc&#x2F;up.class.php</li>
+</ul>
+<p>对后缀名作了校验，可以尝试00截断等方式绕过(不过属于黑盒的范畴)</p>
+<h4 id="任意文件下载"><a href="#任意文件下载" class="headerlink" title="任意文件下载"></a>任意文件下载</h4><ul>
+<li>files&#x2F;downloads.php</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">while (!feof($fp)) &#123;  <br>    //设置文件最长执行时间  <br>    set_time_limit(0);  <br>    print (fread($fp, 1024 * 8)); //输出文件  <br>    flush(); //输出缓冲  <br>    ob_flush();  <br>&#125;  <br></code></pre></td></tr></table></figure>
+
+<p>跟进这个$fp，可惜download这个表中的数据固定，且规定$fileid值为数字</p>
+<blockquote>
+<p>  $fp &#x3D; fopen(“$sourceFile”, “rb”);  </p>
+<p>​           $sourceFile &#x3D; $fileadd; </p>
+<p>​                    $fileadd&#x3D;$down[‘softadd’];</p>
+<p>​                             $down&#x3D; mysql_fetch_array($result); </p>
+<p>​                                     $result &#x3D; mysql_query($query)</p>
+<p>​                                              $query &#x3D; “SELECT * FROM download WHERE ( id&#x3D;’$fileid’)</p>
+</blockquote>
+<h4 id="逻辑漏洞"><a href="#逻辑漏洞" class="headerlink" title="逻辑漏洞"></a>逻辑漏洞</h4><ul>
+<li>inc&#x2F;checklogin.php</li>
+</ul>
+<p>这里的逻辑校验仅仅对cookie中的user字段判断，往往可以利用抓包工具伪造</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;?php<br>$user=$_COOKIE[&#x27;user&#x27;];<br>if ($user==&quot;&quot;)&#123;<br>header(&quot;Location: ?r=login&quot;);<br>exit;	<br>&#125;<br>?&gt;<br></code></pre></td></tr></table></figure>
+
+<p>自然而然，下一步看看代码是怎么校验权限的，似乎代码中只有管理员身份？</p>
+<p>大概就这样了吧。</p>
 
   </div>
 </article>
@@ -294,21 +442,21 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#bluecms"><span class="toc-number">2.0.1.</span> <span class="toc-text">bluecms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%83%A8%E5%88%86Cookie-%E9%89%B4%E6%9D%83%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%EF%BC%88%E5%8F%82%E8%80%83%EF%BC%89"><span class="toc-number">2.0.1.1.</span> <span class="toc-text">部分Cookie 鉴权逻辑漏洞（参考）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.1.2.</span> <span class="toc-text">sql注入</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%86%8A%E6%B5%B7cms"><span class="toc-number">2.0.2.</span> <span class="toc-text">熊海cms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.0.2.1.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-to-rce-%E9%81%97%E6%86%BE"><span class="toc-number">2.0.2.2.</span> <span class="toc-text">二次注入 to rce  (遗憾)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.2.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">2.0.2.4.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.0.2.5.</span> <span class="toc-text">任意文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E"><span class="toc-number">2.0.2.6.</span> <span class="toc-text">逻辑漏洞</span></a></li></ol></li></ol></li></ol></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/03/10/blog18/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/03/10/blog18/&text=bluecms代码审计"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/03/10/blog18/&is_video=false&description=bluecms代码审计"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=bluecms代码审计&body=Check out this article: https://q1ng-li.github.io/2026/03/10/blog18/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=bluecms代码审计"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/03/10/blog18/&name=bluecms代码审计&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/03/10/blog18/&text=cms代码审计"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/03/10/blog18/&is_video=false&description=cms代码审计"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=cms代码审计&body=Check out this article: https://q1ng-li.github.io/2026/03/10/blog18/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/03/10/blog18/&title=cms代码审计"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/03/10/blog18/&name=cms代码审计&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
     <meta name="description" content="什么是fastjson简单来说，fastjson是一个java库，由alibaba发布。其可以将 Java 对象转换为 JSON 格式，当然它也可以将 JSON 字符串转换为 Java 对象，来分析一个简单的demo 12345678910111213141516171819202122232425import com.alibaba.fastjson.JSON;public class Fast">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Fastjson反序列化漏洞">
+<meta property="og:title" content="Fastjson反序列化漏洞--入门知识学习">
 <meta property="og:url" content="https://q1ng-li.github.io/2026/06/18/blog46/index.html">
 <meta property="og:site_name" content="q1ng">
 <meta property="og:description" content="什么是fastjson简单来说，fastjson是一个java库，由alibaba发布。其可以将 Java 对象转换为 JSON 格式，当然它也可以将 JSON 字符串转换为 Java 对象，来分析一个简单的demo 12345678910111213141516171819202122232425import com.alibaba.fastjson.JSON;public class Fast">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20260712230457848.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/1575516119000-2.jpg">
 <meta property="article:published_time" content="2026-06-18T01:08:55.000Z">
-<meta property="article:modified_time" content="2026-07-12T15:29:25.096Z">
+<meta property="article:modified_time" content="2026-08-21T18:47:54.663Z">
 <meta property="article:author" content="q1ng">
 <meta property="article:tag" content="java安全">
 <meta name="twitter:card" content="summary">
@@ -43,7 +43,7 @@
         
     
     <!-- title -->
-    <title>Fastjson反序列化漏洞</title>
+    <title>Fastjson反序列化漏洞--入门知识学习</title>
     <!-- styles -->
     
 <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
@@ -138,15 +138,15 @@
     <div id="share" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/06/18/blog46/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/06/18/blog46/&text=Fastjson反序列化漏洞"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/06/18/blog46/&is_video=false&description=Fastjson反序列化漏洞"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=Fastjson反序列化漏洞&body=Check out this article: https://q1ng-li.github.io/2026/06/18/blog46/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/06/18/blog46/&name=Fastjson反序列化漏洞&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/06/18/blog46/&text=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/06/18/blog46/&is_video=false&description=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Fastjson反序列化漏洞--入门知识学习&body=Check out this article: https://q1ng-li.github.io/2026/06/18/blog46/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/06/18/blog46/&name=Fastjson反序列化漏洞--入门知识学习&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
@@ -163,7 +163,7 @@
   <header>
     
     <h1 class="posttitle" itemprop="name headline">
-        Fastjson反序列化漏洞
+        Fastjson反序列化漏洞--入门知识学习
     </h1>
 
 
@@ -291,15 +291,15 @@
     <div id="share-footer" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/06/18/blog46/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/06/18/blog46/&text=Fastjson反序列化漏洞"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/06/18/blog46/&is_video=false&description=Fastjson反序列化漏洞"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=Fastjson反序列化漏洞&body=Check out this article: https://q1ng-li.github.io/2026/06/18/blog46/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/06/18/blog46/&name=Fastjson反序列化漏洞&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/06/18/blog46/&text=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/06/18/blog46/&is_video=false&description=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Fastjson反序列化漏洞--入门知识学习&body=Check out this article: https://q1ng-li.github.io/2026/06/18/blog46/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/06/18/blog46/&title=Fastjson反序列化漏洞--入门知识学习"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/06/18/blog46/&name=Fastjson反序列化漏洞--入门知识学习&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
