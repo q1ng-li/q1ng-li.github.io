@@ -6,16 +6,21 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta property="og:type" content="article">
-<meta property="og:title" content="理解 Filter&#x2F;Servlet&#x2F;Listener 生命周期">
+    <meta name="description" content="xu 序https:&#x2F;&#x2F;jakarta.ee&#x2F;specifications&#x2F;servlet&#x2F;6.0&#x2F;jakarta-servlet-spec-6.0.html 推荐从文档中学 关于ServletServlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。 Servle">
+<meta property="og:type" content="article">
+<meta property="og:title" content="理解 Servlet">
 <meta property="og:url" content="https://q1ng-li.github.io/2026/10/17/blog56/index.html">
 <meta property="og:site_name" content="q1ng">
+<meta property="og:description" content="xu 序https:&#x2F;&#x2F;jakarta.ee&#x2F;specifications&#x2F;servlet&#x2F;6.0&#x2F;jakarta-servlet-spec-6.0.html 推荐从文档中学 关于ServletServlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。 Servle">
 <meta property="og:locale" content="ch_CN">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261113210935765.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261113211018698.png">
 <meta property="article:published_time" content="2026-10-17T10:04:40.000Z">
-<meta property="article:modified_time" content="2026-10-17T10:11:06.304Z">
+<meta property="article:modified_time" content="2026-11-13T13:11:24.472Z">
 <meta property="article:author" content="q1ng">
 <meta property="article:tag" content="java安全">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://q1ng-li.github.io/images/image-20261113210935765.png">
     
     
         
@@ -35,7 +40,7 @@
         
     
     <!-- title -->
-    <title>理解 Filter/Servlet/Listener 生命周期</title>
+    <title>理解 Servlet</title>
     <!-- styles -->
     
 <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
@@ -113,7 +118,7 @@
     <span id="actions">
       <ul>
         
-        <li><a class="icon" href="/2026/10/17/blog58/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
+        <li><a class="icon" href="/2026/10/21/blog59/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
         
         
         <li><a class="icon" href="/2026/10/17/blog57/"><i class="fa fa-chevron-right" aria-hidden="true" onmouseover='$("#i-next").toggle();' onmouseout='$("#i-next").toggle();'></i></a></li>
@@ -130,20 +135,20 @@
     <div id="share" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=理解 Filter/Servlet/Listener 生命周期&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=理解 Filter/Servlet/Listener 生命周期&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=理解 Servlet"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=理解 Servlet"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=理解 Servlet&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=理解 Servlet&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
     <div id="toc">
-      
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8EServlet"><span class="toc-number">1.1.</span> <span class="toc-text">关于Servlet</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Servlet%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.2.</span> <span class="toc-text">Servlet生命周期</span></a></li></ol></li></ol>
     </div>
   </span>
 </div>
@@ -155,7 +160,7 @@
   <header>
     
     <h1 class="posttitle" itemprop="name headline">
-        理解 Filter/Servlet/Listener 生命周期
+        理解 Servlet
     </h1>
 
 
@@ -182,7 +187,29 @@
   
 
   <div class="content" itemprop="articleBody">
-    
+    <p>xu</p>
+<h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p><a target="_blank" rel="noopener" href="https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0.html">https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0.html</a> 推荐从文档中学</p>
+<h2 id="关于Servlet"><a href="#关于Servlet" class="headerlink" title="关于Servlet"></a>关于Servlet</h2><p>Servlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。</p>
+<p>Servlet 容器是 Web 服务器或应用服务器的一部分，它提供网络服务以发送请求和响应，解码基于 MIME 的请求，并格式化基于 MIME 的响应。Servlet 容器还包含并管理 Servlet 的整个生命周期。</p>
+<p>这里举个例子，关于Servlet容器的处理的事件顺序</p>
+<ol>
+<li>客户端（例如，网络浏览器）访问网络服务器并发出HTTP请求。</li>
+<li>Web 服务器接收到请求后，会将其传递给 Servlet 容器。Servlet 容器可以与宿主 Web 服务器运行在同一进程中，也可以运行在同一主机上的不同进程中，或者运行在与 Web 服务器不同的主机上，但它需要处理这些请求。</li>
+<li>servlet 容器根据其 servlet 的配置来确定要调用哪个 servlet，并使用表示请求和响应的对象来调用它。</li>
+<li>Servlet 使用请求对象来确定远程用户身份、POST请求中包含的 HTTP 参数以及其他相关数据。Servlet 执行预先设定的逻辑，并生成要发送回客户端的数据。它通过响应对象将这些数据发送回客户端。</li>
+<li>servlet 处理完请求后，servlet 容器会确保响应正确刷新，并将控制权返回给主机 web 服务器。</li>
+</ol>
+<h2 id="Servlet生命周期"><a href="#Servlet生命周期" class="headerlink" title="Servlet生命周期"></a>Servlet生命周期</h2><p>Servlet 通过一套定义清晰的生命周期进行管理，该生命周期规定了 Servlet 如何被加载和实例化、如何初始化、如何处理客户端请求，以及如何从服务中移除。这一生命周期在 API 中由 <code>jakarta.servlet.Servlet</code> 接口的 <code>init</code>、<code>service</code> 和 <code>destroy</code> 三个方法体现，所有 Servlet 都必须直接或间接地通过 <code>GenericServlet</code> 或 <code>HttpServlet</code> 抽象类来实现该接口。</p>
+<p>一旦Servlet被加载，服务器就会调用<code>init()</code>方法。这个方法只被调用一次，用于初始化Servlet实例。开发者可以在这个方法中设置初始化参数或执行其他初始化任务。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">public void init() throws ServletException &#123;<br>  // 初始化代码<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>当服务器接收到请求时，它会调用Servlet的<code>service()</code>方法来处理请求。这个方法可以根据请求类型（GET、POST等）调用不同的处理方法。</p>
+<p>当Servlet的生命周期结束时，服务器会调用<code>destroy()</code>方法。这个方法用于清理资源，如关闭文件流或数据库连接</p>
+<p>在 jakarta&#x2F;servlet&#x2F;Servlet.java 接口中声明这三个方法，不过其中init是有参数的；而真正无参的init()在 jakarta&#x2F;servlet&#x2F;GenericServlet 抽象类</p>
+<p>（下面的图是老版本反编译的，没有注释，代码紧凑，方便截图）</p>
+<p><img src="/./../images/image-20261113210935765.png" alt="image-20261113210935765"></p>
+<p><img src="/./../images/image-20261113211018698.png" alt="image-20261113211018698"></p>
+
   </div>
 </article>
 
@@ -210,21 +237,21 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8EServlet"><span class="toc-number">1.1.</span> <span class="toc-text">关于Servlet</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Servlet%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.2.</span> <span class="toc-text">Servlet生命周期</span></a></li></ol></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=理解 Filter/Servlet/Listener 生命周期&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Filter/Servlet/Listener 生命周期"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=理解 Filter/Servlet/Listener 生命周期&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=理解 Servlet"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=理解 Servlet"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=理解 Servlet&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=理解 Servlet&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

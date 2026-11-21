@@ -15,8 +15,16 @@
 <meta property="og:locale" content="ch_CN">
 <meta property="og:image" content="https://q1ng-li.github.io/images/4a9da84639c4a62b204d9653d1f09e7e-1773234548212-1.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20260317200930940.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261102210621338.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261102210643686.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261102211056078.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261102211125865.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261027211357546.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261027212550138.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261102201740951.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261103190935609.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261103201226931.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261104101139077.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023151235754.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023160826819.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261023161701026.png">
@@ -30,7 +38,7 @@
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026195202574.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261026194844246.png">
 <meta property="article:published_time" content="2026-03-10T09:36:00.000Z">
-<meta property="article:modified_time" content="2026-10-27T13:33:02.259Z">
+<meta property="article:modified_time" content="2026-11-04T06:30:49.087Z">
 <meta property="article:author" content="q1ng">
 <meta property="article:tag" content="php代码审计">
 <meta name="twitter:card" content="summary">
@@ -162,7 +170,7 @@
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#bluecms"><span class="toc-number">2.0.1.</span> <span class="toc-text">bluecms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%83%A8%E5%88%86Cookie-%E9%89%B4%E6%9D%83%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%EF%BC%88%E5%8F%82%E8%80%83%EF%BC%89"><span class="toc-number">2.0.1.1.</span> <span class="toc-text">部分Cookie 鉴权逻辑漏洞（参考）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.1.2.</span> <span class="toc-text">sql注入</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%86%8A%E6%B5%B7cms"><span class="toc-number">2.0.2.</span> <span class="toc-text">熊海cms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.0.2.1.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-to-rce-%E9%81%97%E6%86%BE"><span class="toc-number">2.0.2.2.</span> <span class="toc-text">二次注入 to rce  (遗憾)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.2.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">2.0.2.4.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.0.2.5.</span> <span class="toc-text">任意文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E"><span class="toc-number">2.0.2.6.</span> <span class="toc-text">逻辑漏洞</span></a></li></ol></li></ol></li></ol></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#bluecms"><span class="toc-number">2.1.</span> <span class="toc-text">bluecms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%83%A8%E5%88%86Cookie-%E9%89%B4%E6%9D%83%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%EF%BC%88%E5%8F%82%E8%80%83%EF%BC%89"><span class="toc-number">2.1.0.1.</span> <span class="toc-text">部分Cookie 鉴权逻辑漏洞（参考）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5"><span class="toc-number">2.1.0.2.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5"><span class="toc-number">2.1.0.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.1.0.4.</span> <span class="toc-text">配置审计</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%B0%88%E8%B0%88UCenter%E6%9C%BA%E5%88%B6"><span class="toc-number">2.1.0.5.</span> <span class="toc-text">谈谈UCenter机制</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#HTTP-%E8%BF%9C%E7%A8%8B%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%BC%8F%EF%BC%88uc-api-post%EF%BC%89"><span class="toc-number">2.1.0.5.1.</span> <span class="toc-text">HTTP 远程通信模式（uc_api_post）</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%86%8A%E6%B5%B7cms"><span class="toc-number">2.2.</span> <span class="toc-text">熊海cms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.2.0.1.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-to-rce-%E9%81%97%E6%86%BE"><span class="toc-number">2.2.0.2.</span> <span class="toc-text">二次注入 to rce  (遗憾)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.2.0.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">2.2.0.4.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.2.0.5.</span> <span class="toc-text">任意文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E"><span class="toc-number">2.2.0.6.</span> <span class="toc-text">逻辑漏洞</span></a></li></ol></li></ol></li></ol></li></ol>
     </div>
   </span>
 </div>
@@ -202,7 +210,7 @@
 
   <div class="content" itemprop="articleBody">
     <h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p>现在我希望自己能够独立审计一套源码，顺便简单学习一下开发的知识。</p>
-<h1 id="代码审计"><a href="#代码审计" class="headerlink" title="代码审计"></a>代码审计</h1><h3 id="bluecms"><a href="#bluecms" class="headerlink" title="bluecms"></a>bluecms</h3><p>首先拿到源码先分析分析目录结构。（AI一把梭出来的）</p>
+<h1 id="代码审计"><a href="#代码审计" class="headerlink" title="代码审计"></a>代码审计</h1><h2 id="bluecms"><a href="#bluecms" class="headerlink" title="bluecms"></a>bluecms</h2><p>首先拿到源码先分析分析目录结构。（AI一把梭出来的）</p>
 <table>
 <thead>
 <tr>
@@ -279,6 +287,18 @@
 <p><img src="/./images/image-20260317200930940.png" alt="image-20260317200930940"></p>
 <p>接下来是do_add_news,没有发现明显漏洞存在。</p>
 <h4 id="sql注入"><a href="#sql注入" class="headerlink" title="sql注入"></a>sql注入</h4><ul>
+<li>ad_js.php</li>
+</ul>
+<p><code>$ad = $db-&gt;getone(&quot;SELECT * FROM &quot;.table(&#39;ad&#39;).&quot; WHERE ad_id =&quot;.$ad_id);</code></p>
+<p>这里是数字型，即便全局作了addslashes校验</p>
+<p>判断列数</p>
+<p><img src="/./images/image-20261102210621338.png" alt="image-20261102210621338"></p>
+<p><img src="/./images/image-20261102210643686.png" alt="image-20261102210643686"></p>
+<p>发现一个7列，用联合注入，一开始发现没有回显。没想到在前端注释里</p>
+<p><img src="/./images/image-20261102211056078.png" alt="image-20261102211056078"></p>
+<p><img src="/./images/image-20261102211125865.png" alt="image-20261102211125865"></p>
+<p>成功注入，还得是数字型</p>
+<ul>
 <li>ann.php  99行</li>
 </ul>
 <p><code>$db-&gt;query(&quot;UPDATE &quot;.table(&#39;ann&#39;).&quot; SET click = click+1 WHERE ann_id = &quot;.$ann_id);</code></p>
@@ -301,13 +321,66 @@
 <p><img src="/./images/image-20261027212550138.png" alt="image-20261027212550138"></p>
 <p>即此处也不满足用户自定义输入的要求</p>
 <ul>
-<li><p>user.php  797行   77行</p>
-</li>
-<li><p>include&#x2F;payment&#x2F;alipay&#x2F;return_url.php  17行</p>
-</li>
+<li>include&#x2F;payment&#x2F;alipay&#x2F;return_url.php  17行</li>
 </ul>
 <p><code>$order = $db-&gt;query(&quot;SELECT user_id, value FROM &quot;.table(&#39;card_order&#39;).&quot; WHERE id=$id&quot;);</code>跟进数据流发现没有对id这个参数作校验</p>
-<h3 id="熊海cms"><a href="#熊海cms" class="headerlink" title="熊海cms"></a>熊海cms</h3><p>先了解目录结构</p>
+<ul>
+<li>user.php     77行</li>
+</ul>
+<p><code>$row = $db-&gt;getone(&quot;SELECT COUNT(*) AS num FROM &quot;.table(&#39;admin&#39;).&quot; WHERE admin_name=&#39;$user_name&#39;&quot;)</code></p>
+<p>这里的查询参数为$user_name，我们跟一下数据流，发现<code>$user_name      =  !empty($_POST[&#39;user_name&#39;]) ? trim($_POST[&#39;user_name&#39;]) : &#39;&#39;;</code> 这里的trim函数只有去除空白字符，似乎没有校验的功能(根据后续的配置中发现，似乎全局都作了addslashes)</p>
+<p>难道就这么简单的配置就不存在sql注入了吗？当然可以尝试宽字节注入，但我觉得此处的二次注入是更好的选择</p>
+<h4 id="二次注入"><a href="#二次注入" class="headerlink" title="二次注入"></a>二次注入</h4><p>一般先看注册相关的路由，会把恶意数据存储在数据库中</p>
+<p><img src="/./images/image-20261102201740951.png" alt="image-20261102201740951"></p>
+<p>接下来的思路是在test’这个用户下操作一些功能点。很遗憾，在user.php中大多是用$_SESSION[user_id]来替换$username</p>
+<p>柳暗花明，最终依赖了ai,在admin&#x2F;user.php:68行调用了get_name(),</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function get_name($user_id)<br>&#123;<br>	global $db;<br>	$sql = &quot;SELECT user_name FROM &quot; . table(&#x27;user&#x27;) . &quot; WHERE user_id=&quot; . intval($user_id);<br>	return $db-&gt;getfirst($sql);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里返回了用户名，也就是脏数据；然后再调用check_admin_name</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function check_admin_name($name)<br>&#123;<br>	global $db;<br>	$sql = &quot;SELECT COUNT(*) FROM &quot; . table(&#x27;admin&#x27;) . &quot; WHERE admin_name=&#x27;$name&#x27;&quot;;<br>	if ($db-&gt;getfirst($sql) == 1)<br>	&#123;<br>		return true;<br>	&#125;<br>	else<br>	&#123;<br>		return false;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里成功利用脏数据进行数据库查询</p>
+<p>我们来复现下</p>
+<p><img src="/./images/image-20261103190935609.png" alt="image-20261103190935609"></p>
+<p>入口点在admin&#x2F;user.php?act&#x3D;do_add，没有长度校验，可以利用盲注测试</p>
+<p>WWW\uploads\blind_sqli.py</p>
+<p><img src="/./images/image-20261103201226931.png" alt="image-20261103201226931"></p>
+<p>二次注入get !!!（目前全网好像没有找到利用这个二次注入的点，我应该是第一个）</p>
+<h4 id="配置审计"><a href="#配置审计" class="headerlink" title="配置审计"></a>配置审计</h4><p>写到这里才明白审计的思路出问题，第一步应该是配置，即include下的文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">if(!get_magic_quotes_gpc())<br>&#123;<br>	$_POST = deep_addslashes($_POST);<br>	$_GET = deep_addslashes($_GET);<br>	$_COOKIES = deep_addslashes($_COOKIES);<br>	$_REQUEST = deep_addslashes($_REQUEST);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里的get_magic_quotes_gpc()是php.ini的配置，也是用来检查参数的，对参数自动运行 addslashes()；如果这个没有开启，那么就会调用deep_addslashes()</p>
+<h4 id="谈谈UCenter机制"><a href="#谈谈UCenter机制" class="headerlink" title="谈谈UCenter机制"></a>谈谈UCenter机制</h4><p><code>uc_client</code> 是 PHP CMS 中非常常见的一套用户中心客户端机制，主要用于实现多个 PHP 应用之间的用户统一认证、账号同步和数据通信(类似单点登录逻辑)</p>
+<p><img src="/./images/image-20261104101139077.png" alt="image-20261104101139077"></p>
+<p>代码比较简单，我们可以进行静态分析</p>
+<p>在user.php中调用了 uc_user_login</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">if(defined(&#x27;UC_API&#x27;) &amp;&amp; @include_once(BLUE_ROOT.&#x27;uc_client/client.php&#x27;))&#123;<br>		list($uid, $username, $password, $email) = uc_user_login($user_name, $pwd);<br></code></pre></td></tr></table></figure>
+
+<p>传入用户名和密码</p>
+<p>跟进uc_user_login</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function uc_user_login($username, $password, $isuid = 0, $checkques = 0, $questionid = &#x27;&#x27;, $answer = &#x27;&#x27;) &#123;<br>	$isuid = intval($isuid);<br>	$return = call_user_func(UC_API_FUNC, &#x27;user&#x27;, &#x27;login&#x27;, array(&#x27;username&#x27;=&gt;$username, &#x27;password&#x27;=&gt;$password, &#x27;isuid&#x27;=&gt;$isuid, &#x27;checkques&#x27;=&gt;$checkques, &#x27;questionid&#x27;=&gt;$questionid, &#x27;answer&#x27;=&gt;$answer));<br>	return UC_CONNECT == &#x27;mysql&#x27; ? $return : uc_unserialize($return);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>其中call_user_func是一个回调函数，这里等价于UC_API_FUNC(‘user’, ‘login’, $params)；而UC_API_FUNC是一个常量，用于定义通信方式  <code>UC_API_FUNC = UC_CONNECT == &#39;mysql&#39; ? &#39;uc_api_mysql&#39; : &#39;uc_api_post&#39;</code> 前者是数据库直连；后者是通过HTTP 远程通信</p>
+<p>我们可以分别看看uc_api_mysql 和 uc_api_post</p>
+<h5 id="HTTP-远程通信模式（uc-api-post）"><a href="#HTTP-远程通信模式（uc-api-post）" class="headerlink" title="HTTP 远程通信模式（uc_api_post）"></a>HTTP 远程通信模式（uc_api_post）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function uc_api_post($module, $action, $arg = array()) &#123;<br>	$s = $sep = &#x27;&#x27;;<br>	foreach($arg as $k =&gt; $v) &#123;<br>		$k = urlencode($k);<br>		if(is_array($v)) &#123;<br>			$s2 = $sep2 = &#x27;&#x27;;<br>			foreach($v as $k2 =&gt; $v2) &#123;<br>				$k2 = urlencode($k2);<br>				$s2 .= &quot;$sep2&#123;$k&#125;[$k2]=&quot;.urlencode(uc_stripslashes($v2));<br>				$sep2 = &#x27;&amp;&#x27;;<br>			&#125;<br>			$s .= $sep.$s2;<br>		&#125; else &#123;<br>			$s .= &quot;$sep$k=&quot;.urlencode(uc_stripslashes($v));<br>		&#125;<br>		$sep = &#x27;&amp;&#x27;;<br>	&#125;<br>	$postdata = uc_api_requestdata($module, $action, $s);<br>	return uc_fopen2(UC_API.&#x27;/index.php&#x27;, 500000, $postdata, &#x27;&#x27;, TRUE, UC_IP, 20);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>将传入的参数转换为url编码的请求参数，调用uc_api_requestdata</p>
+<p>跟进看看，生成了post语句 调用了uc_api_input</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function uc_api_requestdata($module, $action, $arg=&#x27;&#x27;, $extra=&#x27;&#x27;) &#123;<br>	$input = uc_api_input($arg);<br>	$post = &quot;m=$module&amp;a=$action&amp;inajax=2&amp;release=&quot;.UC_CLIENT_RELEASE.&quot;&amp;input=$input&amp;appid=&quot;.UC_APPID.$extra;<br>	return $post;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>跟进uc_api_input</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function uc_api_input($data) &#123;<br>	$s = urlencode(uc_authcode($data.&#x27;&amp;agent=&#x27;.md5($_SERVER[&#x27;HTTP_USER_AGENT&#x27;]).&quot;&amp;time=&quot;.time(), &#x27;ENCODE&#x27;, UC_KEY));<br>	return $s;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>发现这里有一个uc_authcode函数，这个函数是这套 UCenter 代码里的共享密钥加解密函数；<code>ENCODE</code> 把明文加密成可传输字符串，<code>DECODE</code> 校验完整性、有效期后再还原；key存储在UC_KEY中</p>
+<p>最后回到 uc_api_post，最后调用 <code>uc_fopen2(UC_API.&#39;/index.php&#39;, 500000, $postdata, &#39;&#39;, TRUE, UC_IP, 20)</code>调用UCenter 服务端 index.php  实现数据传输</p>
+<p>在uc_client&#x2F;control&#x2F;user.php中的onsynlogin()函数,这里会调用api&#x2F;uc.php 里面的synlogin</p>
+<p>这里的uc.php的机制就是传入$code参数。然后解密code并解析获取对应的$get[‘action’] ,然后根据这个调用对应的函数。这里我们看看</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">function synlogin($get, $post)<br>&#123;<br>	global $cookiedomain, $cookiepath, $_CFG;<br>	$uid = $get[&#x27;uid&#x27;];<br>	$username = $get[&#x27;username&#x27;];<br>	if(!API_SYNLOGIN)<br>	&#123;<br>		return API_RETURN_FORBIDDEN;<br>	&#125;<br><br>	header(&#x27;P3P: CP=&quot;CURa ADMa DEVa PSAo PSDo OUR BUS UNI PUR INT DEM STA PRE COM NAV OTC NOI DSP COR&quot;&#x27;);<br>	$result = $this-&gt;db-&gt;getone(&quot;SELECT user_id, pwd FROM &quot;.table(&#x27;user&#x27;).&quot; WHERE user_name=&#x27;$username&#x27;&quot;);<br><br>	if(is_array($result))<br>	&#123;<br>		setcookie(&quot;BLUE[user_id]&quot;, $result[&#x27;user_id&#x27;], time()+3600, $cookiepath, $cookiedomain);<br>		setcookie(&quot;BLUE[user_pwd]&quot;,  md5($result[&#x27;pwd&#x27;].$_CFG[&#x27;cookie_hash&#x27;]), time()+3600, $cookiepath, $cookiedomain);<br>	&#125;<br>		setcookie(&#x27;BLUE[user_name]&#x27;, $username, time()+3600, $cookiepath, $cookiedomain);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>先按用户名查找本地信息，存在就直接设置本 CMS 的登录 cookie</p>
+<h2 id="熊海cms"><a href="#熊海cms" class="headerlink" title="熊海cms"></a>熊海cms</h2><p>先了解目录结构</p>
 <p><img src="/./images/image-20261023151235754.png" alt="image-20261023151235754"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">admin         --管理后台文件夹<br>css           --存放css的文件夹<br>files         --存放页面的文件夹<br>images        --存放图片的文件夹<br>inc           --存放网站配置文件的文件夹<br>install       --网站进行安装的文件夹<br>seacmseditor  --编辑器文件夹<br>template      --模板文件夹<br>upload        --上传功能文件夹<br>index.php     --网站首页<br></code></pre></td></tr></table></figure>
 
@@ -379,7 +452,7 @@
 
 </blockquote>
 <p><code>eval</code> 不能这样调用更遗憾的是源码中没有eval这样的危险语句</p>
-<h4 id="二次注入"><a href="#二次注入" class="headerlink" title="二次注入"></a>二次注入</h4><p>总感觉有二次注入，但我没找到，ai大人一分钟搞定，来复现下</p>
+<h4 id="二次注入-1"><a href="#二次注入-1" class="headerlink" title="二次注入"></a>二次注入</h4><p>总感觉有二次注入，但我没找到，ai大人一分钟搞定，来复现下</p>
 <ul>
 <li>files&#x2F;submit.php  </li>
 <li>admin&#x2F;files&#x2F;reply.php:42</li>
@@ -442,7 +515,7 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#bluecms"><span class="toc-number">2.0.1.</span> <span class="toc-text">bluecms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%83%A8%E5%88%86Cookie-%E9%89%B4%E6%9D%83%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%EF%BC%88%E5%8F%82%E8%80%83%EF%BC%89"><span class="toc-number">2.0.1.1.</span> <span class="toc-text">部分Cookie 鉴权逻辑漏洞（参考）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.1.2.</span> <span class="toc-text">sql注入</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%86%8A%E6%B5%B7cms"><span class="toc-number">2.0.2.</span> <span class="toc-text">熊海cms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.0.2.1.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-to-rce-%E9%81%97%E6%86%BE"><span class="toc-number">2.0.2.2.</span> <span class="toc-text">二次注入 to rce  (遗憾)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5"><span class="toc-number">2.0.2.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">2.0.2.4.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.0.2.5.</span> <span class="toc-text">任意文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E"><span class="toc-number">2.0.2.6.</span> <span class="toc-text">逻辑漏洞</span></a></li></ol></li></ol></li></ol></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">代码审计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#bluecms"><span class="toc-number">2.1.</span> <span class="toc-text">bluecms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%83%A8%E5%88%86Cookie-%E9%89%B4%E6%9D%83%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%EF%BC%88%E5%8F%82%E8%80%83%EF%BC%89"><span class="toc-number">2.1.0.1.</span> <span class="toc-text">部分Cookie 鉴权逻辑漏洞（参考）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5"><span class="toc-number">2.1.0.2.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5"><span class="toc-number">2.1.0.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%AE%A1%E8%AE%A1"><span class="toc-number">2.1.0.4.</span> <span class="toc-text">配置审计</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%B0%88%E8%B0%88UCenter%E6%9C%BA%E5%88%B6"><span class="toc-number">2.1.0.5.</span> <span class="toc-text">谈谈UCenter机制</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#HTTP-%E8%BF%9C%E7%A8%8B%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%BC%8F%EF%BC%88uc-api-post%EF%BC%89"><span class="toc-number">2.1.0.5.1.</span> <span class="toc-text">HTTP 远程通信模式（uc_api_post）</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%86%8A%E6%B5%B7cms"><span class="toc-number">2.2.</span> <span class="toc-text">熊海cms</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#sql%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.2.0.1.</span> <span class="toc-text">sql注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-to-rce-%E9%81%97%E6%86%BE"><span class="toc-number">2.2.0.2.</span> <span class="toc-text">二次注入 to rce  (遗憾)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5-1"><span class="toc-number">2.2.0.3.</span> <span class="toc-text">二次注入</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">2.2.0.4.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.2.0.5.</span> <span class="toc-text">任意文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E"><span class="toc-number">2.2.0.6.</span> <span class="toc-text">逻辑漏洞</span></a></li></ol></li></ol></li></ol></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
