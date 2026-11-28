@@ -6,17 +6,20 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="xu 序https:&#x2F;&#x2F;jakarta.ee&#x2F;specifications&#x2F;servlet&#x2F;6.0&#x2F;jakarta-servlet-spec-6.0.html 推荐从文档中学 关于ServletServlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。 Servle">
+    <meta name="description" content="序https:&#x2F;&#x2F;jakarta.ee&#x2F;specifications&#x2F;servlet&#x2F;6.0&#x2F;jakarta-servlet-spec-6.0.html 推荐从文档中学 关于ServletServlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。 Servlet 容">
 <meta property="og:type" content="article">
-<meta property="og:title" content="理解 Servlet">
+<meta property="og:title" content="Servlet &#x2F; Filter &#x2F; Listener 生命周期">
 <meta property="og:url" content="https://q1ng-li.github.io/2026/10/17/blog56/index.html">
 <meta property="og:site_name" content="q1ng">
-<meta property="og:description" content="xu 序https:&#x2F;&#x2F;jakarta.ee&#x2F;specifications&#x2F;servlet&#x2F;6.0&#x2F;jakarta-servlet-spec-6.0.html 推荐从文档中学 关于ServletServlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。 Servle">
+<meta property="og:description" content="序https:&#x2F;&#x2F;jakarta.ee&#x2F;specifications&#x2F;servlet&#x2F;6.0&#x2F;jakarta-servlet-spec-6.0.html 推荐从文档中学 关于ServletServlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。 Servlet 容">
 <meta property="og:locale" content="ch_CN">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261113210935765.png">
 <meta property="og:image" content="https://q1ng-li.github.io/images/image-20261113211018698.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261122164247738.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261122165056777.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261122182041146.png">
 <meta property="article:published_time" content="2026-10-17T10:04:40.000Z">
-<meta property="article:modified_time" content="2026-11-13T13:11:24.472Z">
+<meta property="article:modified_time" content="2026-11-23T05:47:29.596Z">
 <meta property="article:author" content="q1ng">
 <meta property="article:tag" content="java安全">
 <meta name="twitter:card" content="summary">
@@ -40,7 +43,7 @@
         
     
     <!-- title -->
-    <title>理解 Servlet</title>
+    <title>Servlet / Filter / Listener 生命周期</title>
     <!-- styles -->
     
 <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
@@ -118,10 +121,10 @@
     <span id="actions">
       <ul>
         
-        <li><a class="icon" href="/2026/10/17/blog58/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
+        <li><a class="icon" href="/2026/10/17/blog57/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
         
         
-        <li><a class="icon" href="/2026/10/15/blog55/"><i class="fa fa-chevron-right" aria-hidden="true" onmouseover='$("#i-next").toggle();' onmouseout='$("#i-next").toggle();'></i></a></li>
+        <li><a class="icon" href="/2026/10/17/blog58/"><i class="fa fa-chevron-right" aria-hidden="true" onmouseover='$("#i-next").toggle();' onmouseout='$("#i-next").toggle();'></i></a></li>
         
         <li><a class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa fa-chevron-up" aria-hidden="true" onmouseover='$("#i-top").toggle();' onmouseout='$("#i-top").toggle();'></i></a></li>
         <li><a class="icon" href="#"><i class="fa fa-share-alt" aria-hidden="true" onmouseover='$("#i-share").toggle();' onmouseout='$("#i-share").toggle();' onclick='$("#share").toggle();return false;'></i></a></li>
@@ -135,20 +138,20 @@
     <div id="share" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=理解 Servlet"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=理解 Servlet"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=理解 Servlet&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=理解 Servlet&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=Servlet / Filter / Listener 生命周期"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=Servlet / Filter / Listener 生命周期"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Servlet / Filter / Listener 生命周期&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=Servlet / Filter / Listener 生命周期&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8EServlet"><span class="toc-number">1.1.</span> <span class="toc-text">关于Servlet</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Servlet%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.2.</span> <span class="toc-text">Servlet生命周期</span></a></li></ol></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8EServlet"><span class="toc-number">1.1.</span> <span class="toc-text">关于Servlet</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Servlet%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.2.</span> <span class="toc-text">Servlet生命周期</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD%E5%92%8C%E5%AE%9E%E4%BE%8B%E5%8C%96"><span class="toc-number">1.2.0.1.</span> <span class="toc-text">加载和实例化</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="toc-number">1.2.0.2.</span> <span class="toc-text">初始化</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E5%A4%84%E7%90%86"><span class="toc-number">1.2.0.3.</span> <span class="toc-text">请求处理</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%87%E6%BB%A4%E5%99%A8-Filter"><span class="toc-number">1.3.</span> <span class="toc-text">过滤器 Filter</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%87%E6%BB%A4%E5%99%A8%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.3.0.1.</span> <span class="toc-text">过滤器生命周期</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%91%E5%90%AC%E5%99%A8-Listener"><span class="toc-number">1.4.</span> <span class="toc-text">监听器 Listener</span></a></li></ol></li></ol>
     </div>
   </span>
 </div>
@@ -160,7 +163,7 @@
   <header>
     
     <h1 class="posttitle" itemprop="name headline">
-        理解 Servlet
+        Servlet / Filter / Listener 生命周期
     </h1>
 
 
@@ -187,8 +190,7 @@
   
 
   <div class="content" itemprop="articleBody">
-    <p>xu</p>
-<h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p><a target="_blank" rel="noopener" href="https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0.html">https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0.html</a> 推荐从文档中学</p>
+    <h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p><a target="_blank" rel="noopener" href="https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0.html">https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0.html</a> 推荐从文档中学</p>
 <h2 id="关于Servlet"><a href="#关于Servlet" class="headerlink" title="关于Servlet"></a>关于Servlet</h2><p>Servlet 是一种基于 Jakarta 技术的 Web 组件，由容器管理，用于生成动态内容。Servlet 通过 Servlet 容器实现的请求&#x2F;响应模式与 Web 客户端交互。</p>
 <p>Servlet 容器是 Web 服务器或应用服务器的一部分，它提供网络服务以发送请求和响应，解码基于 MIME 的请求，并格式化基于 MIME 的响应。Servlet 容器还包含并管理 Servlet 的整个生命周期。</p>
 <p>这里举个例子，关于Servlet容器的处理的事件顺序</p>
@@ -209,6 +211,93 @@
 <p>（下面的图是老版本反编译的，没有注释，代码紧凑，方便截图）</p>
 <p><img src="/./../images/image-20261113210935765.png" alt="image-20261113210935765"></p>
 <p><img src="/./../images/image-20261113211018698.png" alt="image-20261113211018698"></p>
+<h4 id="加载和实例化"><a href="#加载和实例化" class="headerlink" title="加载和实例化"></a>加载和实例化</h4><p>Servlet容器负责加载和实例化 Servlet类(比如代码中的LoginServlet)，加载和实例化可以在容器启动时进行，也可以延迟到容器确定需要该 Servlet 来处理请求时进行。</p>
+<p>Servlet 引擎启动时，Servlet 容器必须找到所需的 Servlet 类。Servlet 容器使用标准的 Java 类加载机制加载 Servlet 类。加载源可以是本地文件系统、远程文件系统或其他网络服务。</p>
+<p>当加载完毕Servlet 类，容器会实例化这个类供容器使用。</p>
+<h4 id="初始化"><a href="#初始化" class="headerlink" title="初始化"></a>初始化</h4><p>与java的类加载不同，这里先new再init，初始化过程旨在使 该Servlet实例 能够读取持久配置数据、初始化耗费资源（例如基于 JDBC™ API 的连接）以及执行其他一次性操作。容器通过调用接口<code>init</code>的方法来初始化 Servlet 实例，并传入一个实现了 <code>ServletConfig</code> 接口的对象。该配置对象允许 Servlet 从 Web 应用程序的配置信息中访问名称-值初始化参数</p>
+<p><img src="/./../images/image-20261122164247738.png" alt="image-20261122164247738"></p>
+<h4 id="请求处理"><a href="#请求处理" class="headerlink" title="请求处理"></a>请求处理</h4><p>Servlet 正确初始化后，Servlet 容器即可使用它来处理客户端请求。请求由 <code>ServletRequest</code> 类型的请求对象表示。Servlet 通过调用 <code>ServletResponse</code> 类型对象的方法来填充响应，这两个对象作为参数传给 <code>Servlet</code> 接口的 <code>service</code> 方法。对 HTTP 请求，容器提供的对象类型是 <code>HttpServletRequest</code> 和 <code>HttpServletResponse</code></p>
+<p><img src="/./../images/image-20261122165056777.png" alt="image-20261122165056777"></p>
+<p>对于service()方法，HttpServlet重写了这个方法，会调用与http请求方法对应的do功能</p>
+<ul>
+<li><code>doGet</code>用于处理 HTTP<code>GET</code>请求</li>
+<li><code>doPost</code>用于处理 HTTP<code>POST</code>请求</li>
+<li><code>doPut</code>用于处理 HTTP<code>PUT</code>请求</li>
+<li><code>doDelete</code>用于处理 HTTP<code>DELETE</code>请求</li>
+<li><code>doHead</code>用于处理 HTTP<code>HEAD</code>请求</li>
+<li><code>doOptions</code>用于处理 HTTP<code>OPTIONS</code>请求</li>
+<li><code>doTrace</code>用于处理 HTTP<code>TRACE</code>请求</li>
+</ul>
+<h2 id="过滤器-Filter"><a href="#过滤器-Filter" class="headerlink" title="过滤器 Filter"></a>过滤器 Filter</h2><p>Filters 是Java组件，允许对请求资源和响应资源中的有效负载和标头信息进行动态转换。不会像 servlet 那样创建响应或响应请求，而是修改或调整对资源的请求，以及修改或调整来自资源的响应。</p>
+<p>应用开发者通过实现 <code>jakarta.servlet.Filter</code> 接口并提供一个无参公共构造器来创建过滤器。该类与静态内容和 Servlet 一起打包进 WAR 文件。过滤器用部署描述符(web.xml)中的 <code>&lt;filter&gt;</code> 元素声明，通过 <code>&lt;filter-mapping&gt;</code> 元素配置其调用时机。映射方式有两种：按 Servlet 的逻辑名称映射到特定 Servlet，或按 URL 模式映射到一组 Servlet 和静态资源。</p>
+<p><img src="/./../images/image-20261122182041146.png" alt="image-20261122182041146"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">#过滤器用 &lt;filter&gt; 元素声明<br>&lt;filter&gt;<br>    &lt;filter-name&gt;EncodingFilter&lt;/filter-name&gt;<br>    &lt;filter-class&gt;com.ems.filter.EncodingFilter&lt;/filter-class&gt;<br>    ...<br>&lt;/filter&gt;<br><br>#通过 &lt;filter-mapping&gt; 元素配置其调用时机<br>&lt;filter-mapping&gt;<br>    &lt;filter-name&gt;AuthFilter&lt;/filter-name&gt;<br>    &lt;url-pattern&gt;/*&lt;/url-pattern&gt;      //按 URL 模式映射<br>&lt;/filter-mapping&gt;<br><br><br>&lt;filter-mapping&gt;<br>    &lt;filter-name&gt;AuthFilter&lt;/filter-name&gt;<br>    &lt;servlet-name&gt;AdminServlet&lt;/servlet-name&gt;   //按 Servlet 的逻辑名称映射<br>&lt;/filter-mapping&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>开发者在使用过滤器时功能类型包括以下几种：</p>
+<ul>
+<li><p>在发出请求之前访问资源</p>
+</li>
+<li><p>在调用资源之前对资源请求进行处理</p>
+</li>
+<li><p>通过将请求包装在自定义版本的请求对象中来修改请求头和数据</p>
+</li>
+<li><p>通过提供自定义版本的响应对象来修改响应头和响应数据</p>
+</li>
+<li><p>在调用之后拦截对资源的调用</p>
+</li>
+<li><p>按可指定的顺序，通过零个、一个或多个过滤器对 servlet、servlet 组或静态内容执行操作</p>
+</li>
+</ul>
+<p>过滤组件示例</p>
+<ul>
+<li>身份验证过滤器   Authentication filters</li>
+<li>日志记录和审计过滤器  Logging and auditing filters</li>
+<li>图片转换过滤器   Image conversion filters</li>
+<li>数据压缩过滤器  Data compression filters</li>
+<li>加密过滤器  Encryption filters</li>
+<li>分词过滤器  Tokenizing filters</li>
+<li>触发资源访问事件的过滤器  Filters that trigger resource access events</li>
+<li>用于转换 XML 内容的 XSL&#x2F;T 过滤器  XSL&#x2F;T filters that transform XML content</li>
+<li>MIME 类型链过滤器  MIME-type chain filters</li>
+<li>缓存过滤器  Caching filters</li>
+</ul>
+<h4 id="过滤器生命周期"><a href="#过滤器生命周期" class="headerlink" title="过滤器生命周期"></a>过滤器生命周期</h4><p>容器在<strong>部署时</strong>解析 <code>web.xml</code>，创建 Filter 实例并调用 <code>init(config)</code>，把「URL 模式 → Filter」的映射表存进 <code>StandardContext</code>。之后每个请求到来时，容器用这份<strong>内存中的</strong>映射表匹配并组装一条新的 <code>FilterChain</code></p>
+<blockquote>
+<p> web.xml → 找到 2<code>&lt;filter&gt;</code> →  new 一个实例 → 调 <code>init(config)</code> → web.xml  <code>&lt;filter-mapping&gt;</code> → 建立”<code>/*</code> 对应 Filter”的映射表 → 就绪</p>
+</blockquote>
+<p>每个容器的 JVM 上，部署描述符中每个<code>&lt;filter&gt;</code>声明只会实例化一个实例。容器提供过滤器<code>config</code>部署描述符中声明的过滤器、Web 应用程序的引用<code>ServletContext</code>以及初始化参数集</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">#FilterConfig<br>config.getFilterName()        // 过滤器名（web.xml 里的 &lt;filter-name&gt;）<br>config.getInitParameter(&quot;allow&quot;) // 初始化参数<br>config.getServletContext()    // 整个 Web 应用的上下文<br></code></pre></td></tr></table></figure>
+
+<p>当容器收到传入的请求时，它会获取列表中的第一个过滤器实例，并调用其 <code>doFilter</code>方法，传入参数<code>ServletRequest</code>和<code>ServletResponse</code> ，以及对它将要使用的对象的引用<code>FilterChain</code></p>
+<h2 id="监听器-Listener"><a href="#监听器-Listener" class="headerlink" title="监听器 Listener"></a>监听器 Listener</h2><p>应用程序事件功能（针对 <code>ServletContext</code>、<code>HttpSession</code>、<code>ServletRequest</code>）使开发者能更好地控制这些对象的生命周期，从而实现更好的代码分解和资源管理效率。</p>
+<p>Servlet 事件监听器是实现了一个或多个事件监听器接口的类，在 Web 应用部署时由容器实例化并注册，由开发者在 WAR 文件中提供。监听器支持对 <code>ServletContext</code>、<code>HttpSession</code>、<code>ServletRequest</code> 的状态变更进行通知</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;listener&gt;<br>    &lt;listener-class&gt;com.ems.listener.OnlineCounter&lt;/listener-class&gt;<br>&lt;/listener&gt;<br><br></code></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li>ServletContextListener（应用级）</li>
+</ul>
+<p>created: 应用部署完成、<strong>第一个请求到来之前</strong>触发</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">import java.util.EventListener;<br><br>public interface ServletContextListener extends EventListener &#123;<br>    default void contextInitialized(ServletContextEvent sce) &#123;<br>     // 建连接池、加载全局缓存、初始化计数器<br>    &#125;<br><br>    default void contextDestroyed(ServletContextEvent sce) &#123;<br>    // 关闭连接池、释放全局资源<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>destroyed：应用卸载或容器关闭时触发</p>
+<ul>
+<li>HttpSessionListener（会话级）</li>
+</ul>
+<p>created:  代码第一次调用 <code>request.getSession()</code> 时触发</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">import java.util.EventListener;<br><br>public interface HttpSessionListener extends EventListener &#123;<br>    default void sessionCreated(HttpSessionEvent se) &#123;<br>    &#125;<br><br>    default void sessionDestroyed(HttpSessionEvent se) &#123;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>destroyed：三种情况触发——① 调用 <code>session.invalidate()</code>；② 会话超时（<code>web.xml</code> 里 <code>&lt;session-timeout&gt;</code>）；③ 应用关闭。</p>
+<ul>
+<li>ServletRequestListener（请求级）</li>
+</ul>
+<p>initialized：请求进入容器、<strong>进入第一个 Filter 之前</strong>触发</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">import java.util.EventListener;<br><br>public interface ServletRequestListener extends EventListener &#123;<br>    default void requestDestroyed(ServletRequestEvent sre) &#123;<br>    &#125;<br><br>    default void requestInitialized(ServletRequestEvent sre) &#123;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>destroyed：响应提交完成、<strong>请求对象即将被回收时</strong>触发</p>
 
   </div>
 </article>
@@ -237,21 +326,21 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8EServlet"><span class="toc-number">1.1.</span> <span class="toc-text">关于Servlet</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Servlet%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.2.</span> <span class="toc-text">Servlet生命周期</span></a></li></ol></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8EServlet"><span class="toc-number">1.1.</span> <span class="toc-text">关于Servlet</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Servlet%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.2.</span> <span class="toc-text">Servlet生命周期</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD%E5%92%8C%E5%AE%9E%E4%BE%8B%E5%8C%96"><span class="toc-number">1.2.0.1.</span> <span class="toc-text">加载和实例化</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="toc-number">1.2.0.2.</span> <span class="toc-text">初始化</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E5%A4%84%E7%90%86"><span class="toc-number">1.2.0.3.</span> <span class="toc-text">请求处理</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%87%E6%BB%A4%E5%99%A8-Filter"><span class="toc-number">1.3.</span> <span class="toc-text">过滤器 Filter</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%87%E6%BB%A4%E5%99%A8%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">1.3.0.1.</span> <span class="toc-text">过滤器生命周期</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%91%E5%90%AC%E5%99%A8-Listener"><span class="toc-number">1.4.</span> <span class="toc-text">监听器 Listener</span></a></li></ol></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=理解 Servlet"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=理解 Servlet"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=理解 Servlet&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=理解 Servlet"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=理解 Servlet&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/10/17/blog56/&text=Servlet / Filter / Listener 生命周期"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/10/17/blog56/&is_video=false&description=Servlet / Filter / Listener 生命周期"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Servlet / Filter / Listener 生命周期&body=Check out this article: https://q1ng-li.github.io/2026/10/17/blog56/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/10/17/blog56/&title=Servlet / Filter / Listener 生命周期"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/10/17/blog56/&name=Servlet / Filter / Listener 生命周期&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

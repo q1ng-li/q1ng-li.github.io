@@ -6,15 +6,85 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta property="og:type" content="article">
-<meta property="og:title" content="blog64">
+    <meta name="description" content="序前文《Servlet &#x2F; Filter &#x2F; Listener 生命周期》简要介绍了 Servlet 容器三大组件 Filter&#x2F;Servlet&#x2F;Listener，而 Tomcat 是一个 Servlet 容器，实现了以上的组件。这里我们就深入理解 Tomcat 环境搭建 这里环境为 apache-tomcat-9.0.115  ，jdk8u65 配置 de">
+<meta property="og:type" content="article">
+<meta property="og:title" content="深入理解Tomcat">
 <meta property="og:url" content="https://q1ng-li.github.io/2026/11/13/blog64/index.html">
 <meta property="og:site_name" content="q1ng">
+<meta property="og:description" content="序前文《Servlet &#x2F; Filter &#x2F; Listener 生命周期》简要介绍了 Servlet 容器三大组件 Filter&#x2F;Servlet&#x2F;Listener，而 Tomcat 是一个 Servlet 容器，实现了以上的组件。这里我们就深入理解 Tomcat 环境搭建 这里环境为 apache-tomcat-9.0.115  ，jdk8u65 配置 de">
 <meta property="og:locale" content="ch_CN">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123134611894.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123122130754.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/o_241128022302_tomcat5.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123154038333.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123163206301.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123163531678.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123173044309.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123173838744.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124191326942.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124192007580.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124192908492.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124193802487.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124194741844.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124200313040.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261123181528712.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124202649363.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124202817386.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124203410243.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124204521275.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124205411905.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124205635231.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261124210310320.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125105309551.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125122924993.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125133234869.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125132019845.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125133451187.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125135715642.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125141909212.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125142147855.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125144025637.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125144440999.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125145542673.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125145845800.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125152945682.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125153811516.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261125153913687.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261126122639372.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261126190002987.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261126192105566.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261126194055364.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261126194217563.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/img_1.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127144634298.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127151734112.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127152748269.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127162107966.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127162520249.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127163419587.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127165034369.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127183843981.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127190516429.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127203436854.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127204420827.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127212225652.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261127212945081.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128134426639.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128141642734.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128143046014.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128143914314.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128144007724.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128163936919.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/img.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128181343038.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128184252892.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261128184426344.png">
 <meta property="article:published_time" content="2026-11-13T04:45:36.000Z">
-<meta property="article:modified_time" content="2026-11-13T04:45:36.267Z">
+<meta property="article:modified_time" content="2026-11-28T10:48:24.269Z">
 <meta property="article:author" content="q1ng">
+<meta property="article:tag" content="Javasec">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://q1ng-li.github.io/images/image-20261123134611894.png">
     
     
         
@@ -34,7 +104,7 @@
         
     
     <!-- title -->
-    <title>blog64</title>
+    <title>深入理解Tomcat</title>
     <!-- styles -->
     
 <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
@@ -112,6 +182,8 @@
     <span id="actions">
       <ul>
         
+        <li><a class="icon" href="/2026/11/28/blog65/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
+        
         
         <li><a class="icon" href="/2026/11/10/blog63/"><i class="fa fa-chevron-right" aria-hidden="true" onmouseover='$("#i-next").toggle();' onmouseout='$("#i-next").toggle();'></i></a></li>
         
@@ -127,20 +199,20 @@
     <div id="share" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/11/13/blog64/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/11/13/blog64/&text=blog64"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/11/13/blog64/&is_video=false&description=blog64"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=blog64&body=Check out this article: https://q1ng-li.github.io/2026/11/13/blog64/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/11/13/blog64/&name=blog64&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/11/13/blog64/&text=深入理解Tomcat"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/11/13/blog64/&is_video=false&description=深入理解Tomcat"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=深入理解Tomcat&body=Check out this article: https://q1ng-li.github.io/2026/11/13/blog64/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/11/13/blog64/&name=深入理解Tomcat&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
     <div id="toc">
-      
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="toc-number">2.</span> <span class="toc-text">环境搭建</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Catalina"><span class="toc-number">3.</span> <span class="toc-text">Catalina</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E5%88%86%E6%9E%90-%E2%80%94%E2%80%94-%E8%BF%9E%E6%8E%A5%E5%99%A8-Connector"><span class="toc-number">3.1.</span> <span class="toc-text">组件分析 —— 连接器 Connector</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%86%E8%AF%B4Tomcat%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B"><span class="toc-number">3.2.</span> <span class="toc-text">细说Tomcat启动过程</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">4.</span> <span class="toc-text">参考</span></a></li></ol>
     </div>
   </span>
 </div>
@@ -152,7 +224,7 @@
   <header>
     
     <h1 class="posttitle" itemprop="name headline">
-        blog64
+        深入理解Tomcat
     </h1>
 
 
@@ -168,13 +240,240 @@
 
 
       
+    <div class="article-tag">
+        <i class="fa fa-tag"></i>
+        <a class="tag-link-link" href="/tags/Javasec/" rel="tag">Javasec</a>
+    </div>
+
 
     </div>
   </header>
   
 
   <div class="content" itemprop="articleBody">
-    
+    <h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p>前文《Servlet &#x2F; Filter &#x2F; Listener 生命周期》简要介绍了 Servlet 容器三大组件 Filter&#x2F;Servlet&#x2F;Listener，而 <strong>Tomcat 是一个 Servlet 容器</strong>，实现了以上的组件。这里我们就深入理解 Tomcat</p>
+<h1 id="环境搭建"><a href="#环境搭建" class="headerlink" title="环境搭建"></a>环境搭建</h1><p><img src="/./../images/image-20261123134611894.png" alt="image-20261123134611894"></p>
+<p>这里环境为 apache-tomcat-9.0.115  ，jdk8u65</p>
+<p>配置 debug</p>
+<p><img src="/./../images/image-20261123122130754.png" alt="image-20261123122130754"></p>
+<p>阅读源码最重要的几个功能：<br>1：查看某方法被哪些地方调用：ctrl + g<br>2：查看某方法的调用树：Ctrl+Alt+H<br>3：查看某个类被某些地方调用（不包括实现的接口）：ctrl + T<br>4：查看某个类的继承树：show diagram 能够看到这个类的继承的图，很清晰<br>5：查看某个类的被继承树： F4<br>6：查看某个类的方法和属性，或者包含的父类属性：点击左上角的 structure 查看。</p>
+<h1 id="Catalina"><a href="#Catalina" class="headerlink" title="Catalina"></a>Catalina</h1><p>Catalina 是 Tomcat 的 Servlet 容器内核</p>
+<p>我们可以大概将 Catalina 划分为两个模块: <strong>连接器(connector)和容器(container)</strong></p>
+<p>Catalina 负责管理 Server, 一个 Server 可以包含多个 Service。每个 Service 包含多个由 Coyote 实现的的连接器组件 Connector 和一个容器组件 Container(<strong>注意</strong>: 连接器和 Servlet 容器是多对一的关系)</p>
+<p>连接器负责将一个请求与容器相关联, 他的工作为它接收到的每个 http 请求创建一个 Request 对象和一个 Response 对象, 然后, 他将处理过程交给容器. 容器从连接器中接收到 Request 对象和 Response 对象, 并负责调用相应的 service 方法.</p>
+<p><img src="/./../images/o_241128022302_tomcat5.png" alt="img"></p>
+<h2 id="组件分析-——-连接器-Connector"><a href="#组件分析-——-连接器-Connector" class="headerlink" title="组件分析 —— 连接器 Connector"></a>组件分析 —— 连接器 Connector</h2><p><strong>我们知道 Http 请求响应都是在容器中进行，而容器是通过连接器 Connector 来解析请求的</strong></p>
+<p>连接器 org.apache.catalina.connector.Connector，其内部依赖 org.apache.coyote.*，继承于 org.apache.catalina.util.LifecycleMBeanBase。我们知道 Service –&gt; Service —&gt; { Connectors , Container } 那么我们逐层向上找，在 org.apache.catalina.core.StandardService 类中了挂载了 Connector</p>
+<p><img src="/./../images/image-20261123154038333.png" alt="image-20261123154038333"></p>
+<blockquote>
+<p>那么 Connector 是什么时候初始化的</p>
+</blockquote>
+<p>Tomcat 的 conf 目录下的 server.xml</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;<br><br>&lt;Server port=&quot;8005&quot; shutdown=&quot;SHUTDOWN&quot;&gt;<br>  &lt;Listener className=&quot;org.apache.catalina.startup.VersionLoggerListener&quot; /&gt;<br>  &lt;Listener className=&quot;org.apache.catalina.core.AprLifecycleListener&quot; /&gt;<br>  &lt;Listener className=&quot;org.apache.catalina.core.JreMemoryLeakPreventionListener&quot; /&gt;<br>  &lt;Listener className=&quot;org.apache.catalina.mbeans.GlobalResourcesLifecycleListener&quot; /&gt;<br>  &lt;Listener className=&quot;org.apache.catalina.core.ThreadLocalLeakPreventionListener&quot; /&gt;<br>  &lt;GlobalNamingResources&gt;<br>    &lt;Resource name=&quot;UserDatabase&quot; auth=&quot;Container&quot;<br>              type=&quot;org.apache.catalina.UserDatabase&quot;<br>              description=&quot;User database that can be updated and saved&quot;<br>              factory=&quot;org.apache.catalina.users.MemoryUserDatabaseFactory&quot;<br>              pathname=&quot;conf/tomcat-users.xml&quot; /&gt;<br>  &lt;/GlobalNamingResources&gt;<br>  &lt;Service name=&quot;Catalina&quot;&gt;<br>    &lt;Connector port=&quot;8080&quot; protocol=&quot;HTTP/1.1&quot;<br>               connectionTimeout=&quot;20000&quot;<br>               redirectPort=&quot;8443&quot;<br>               maxParameterCount=&quot;1000&quot;<br>               /&gt;<br>  <br>    &lt;Engine name=&quot;Catalina&quot; defaultHost=&quot;localhost&quot;&gt;<br>      &lt;Realm className=&quot;org.apache.catalina.realm.LockOutRealm&quot;&gt;<br>        &lt;Realm className=&quot;org.apache.catalina.realm.UserDatabaseRealm&quot;<br>               resourceName=&quot;UserDatabase&quot;/&gt;<br>      &lt;/Realm&gt;<br>      &lt;Host name=&quot;localhost&quot;  appBase=&quot;webapps&quot;<br>            unpackWARs=&quot;true&quot; autoDeploy=&quot;true&quot;&gt;<br>        &lt;Valve className=&quot;org.apache.catalina.valves.AccessLogValve&quot; directory=&quot;logs&quot;<br>               prefix=&quot;localhost_access_log&quot; suffix=&quot;.txt&quot;<br>               pattern=&quot;%h %l %u %t &amp;quot;%r&amp;quot; %s %b&quot; /&gt;<br><br>      &lt;/Host&gt;<br>    &lt;/Engine&gt;<br>  &lt;/Service&gt;<br>&lt;/Server&gt;<br></code></pre></td></tr></table></figure>
+
+<p>这里有一个 Connector，protocol 是 HTTP&#x2F;1.1; 在解析这个 server.xml 文件的时候会创建这个连接器，而 tomcat 使用的是 Digester 解析 xml</p>
+<p>从启动过程分析：</p>
+<p>跟进 org.apache.catalina.startup.Catalina.load()</p>
+<p><img src="/./../images/image-20261123163206301.png" alt="image-20261123163206301"></p>
+<p>内部有一个 parseServerXml()方法，跟进</p>
+<p>首先 configFile()定义了文件位置 即 “conf&#x2F;server.xml”，这里的 start 为 true</p>
+<p><img src="/./../images/image-20261123163531678.png" alt="image-20261123163531678"></p>
+<p>接着调用 createStartDigester()，内部实例化一个 Digester，并添加相应规则</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">digester.addRule(&quot;Server/Service/Connector&quot;, new ConnectorCreateRule());<br>        digester.addSetProperties(&quot;Server/Service/Connector&quot;, new String[]&#123;&quot;executor&quot;, &quot;sslImplementationName&quot;, &quot;protocol&quot;&#125;);<br>        digester.addSetNext(&quot;Server/Service/Connector&quot;, &quot;addConnector&quot;, &quot;org.apache.catalina.connector.Connector&quot;);<br>        digester.addRule(&quot;Server/Service/Connector&quot;, new AddPortOffsetRule());<br></code></pre></td></tr></table></figure>
+
+<p>接下来调用 digester.parse(inputSource);</p>
+<p><img src="/./../images/image-20261123173044309.png" alt="image-20261123173044309"></p>
+<p>在 Digester.startDocument 的方法中打断点，调用栈如下</p>
+<p><img src="/./../images/image-20261123173838744.png" alt="image-20261123173838744"></p>
+<p>这里可以稍微理解下 XML 解析器工作</p>
+<p>首先这里的 XMLParser 调用 this.fConfiguration.parse(inputSource)，而这里的 this.fConfiguration &#x3D; XIncludeAwareParserConfiguration, 但是只有其父类 XML11Configuration 才实现了 parse</p>
+<p>可以看到 XML11Configuration 类中定义了很多常量属性，我们着重看 parse 方法</p>
+<p><img src="/./../images/image-20261124191326942.png" alt="image-20261124191326942"></p>
+<p>这里利用 fVersionDetector.startDocumentParsing 来定义实体类扫描器读取版本</p>
+<p><img src="/./../images/image-20261124192007580.png" alt="image-20261124192007580"></p>
+<p>这里 XMLEntityManager 有两个扫描器 fXML10EntityScanner 、fXML11EntityScanner，而我们 this.fEntityManager.setScannerVersion((short)1)    显然选择了前者</p>
+<p><img src="/./../images/image-20261124192908492.png" alt="image-20261124192908492"></p>
+<p>接下来进行扫描，有意思的是在内部硬编码，后面还留下了五个占位符  </p>
+<p><img src="/./../images/image-20261124193802487.png" alt="image-20261124193802487"></p>
+<p>版本读取后返回 1，</p>
+<p><img src="/./../images/image-20261124194741844.png" alt="image-20261124194741844"></p>
+<p>我们再跟进 fVersionDetector.startDocumentParsing()方法</p>
+<p><img src="/./../images/image-20261124200313040.png" alt="image-20261124200313040"></p>
+<p>对实体进行解析，目前不重要；接着回到了 Digester.startDocument()  总而言之，前面完成了一个解析器的启动 即 startDocumentParsing</p>
+<p><img src="/./../images/image-20261123181528712.png" alt="image-20261123181528712"></p>
+<p>接下来回到 XML11Configuration 的 this.fCurrentScanner.scanDocument()</p>
+<p><img src="/./../images/image-20261124202649363.png" alt="image-20261124202649363"></p>
+<p>跟进内部的 next</p>
+<p><img src="/./../images/image-20261124202817386.png" alt="image-20261124202817386"></p>
+<p>skipSpace() 先跳过空格，这里 ascii 60 对应 ‘ &lt; ‘ ，也就明白开始扫描标签；然后会设立 state 21</p>
+<p><img src="/./../images/image-20261124203410243.png" alt="image-20261124203410243"></p>
+<p>这里检查 &lt; 后面是否跟着  ?  -   </p>
+<p>最后进入到 AbstractSAXParser.startElement  , 这里面进行格式转换；</p>
+<p><img src="/./../images/image-20261124204521275.png" alt="image-20261124204521275"></p>
+<p>接着调用 this.fContentHandler.startElement()  </p>
+<p><img src="/./../images/image-20261124205411905.png" alt="image-20261124205411905"></p>
+<p>这里获取 rule, 接下来跟进 begin</p>
+<p><img src="/./../images/image-20261124205635231.png" alt="image-20261124205635231"></p>
+<p>实例化一个 StandardServer</p>
+<p>终于我们跟到了连接器</p>
+<p><img src="/./../images/image-20261124210310320.png" alt="image-20261124210310320"></p>
+<p>最后也是通过 ConnectorCreateRule.begin，成功创建 Connector 对象</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@Override<br>public void begin(String namespace, String name, Attributes attributes) throws Exception &#123;<br>    Service svc = (Service) digester.peek();<br>    Executor ex = null;<br>    String executorName = attributes.getValue(&quot;executor&quot;);<br>    if (executorName != null) &#123;<br>        ex = svc.getExecutor(executorName);<br>    &#125;<br>    String protocolName = attributes.getValue(&quot;protocol&quot;);<br>    Connector con = new Connector(protocolName);<br>    if (ex != null) &#123;<br>        setExecutor(con, ex);<br>    &#125;<br>    String sslImplementationName = attributes.getValue(&quot;sslImplementationName&quot;);<br>    if (sslImplementationName != null) &#123;<br>        setSSLImplementationName(con, sslImplementationName);<br>    &#125;<br>    digester.push(con);<br></code></pre></td></tr></table></figure>
+
+<p>来看看 Connector 构造函数的逻辑</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">public Connector() &#123;<br>    this(&quot;HTTP/1.1&quot;);<br>&#125;<br><br><br>public Connector(String protocol) &#123;<br>    boolean apr = AprStatus.getUseAprConnector() &amp;&amp; AprStatus.isInstanceCreated() &amp;&amp;<br>            AprLifecycleListener.isAprAvailable();<br>    ProtocolHandler p = null;<br>    try &#123;<br>        p = ProtocolHandler.create(protocol, apr);<br>    &#125; catch (Exception e) &#123;<br>        log.error(sm.getString(&quot;coyoteConnector.protocolHandlerInstantiationFailed&quot;), e);<br>    &#125;<br>    if (p != null) &#123;<br>        protocolHandler = p;<br>        protocolHandlerClassName = protocolHandler.getClass().getName();<br>    &#125; else &#123;<br>        protocolHandler = null;<br>        protocolHandlerClassName = protocol;<br>    &#125;<br>    // Default for Connector depends on this system property<br>    setThrowOnFailure(Boolean.getBoolean(&quot;org.apache.catalina.startup.EXIT_ON_INIT_FAILURE&quot;));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>接下来我们一定想知道连接器是怎么处理 HTTP 请求的，在 Connector 构造函数上跟进 p &#x3D; ProtocolHandler.create(protocol, apr);</p>
+<p><img src="/./../images/image-20261125105309551.png" alt="image-20261125105309551"></p>
+<p>由于 coyote 类是用来处理和解析请求的，那么跟进 Http11NioProtocol 类是没有问题的</p>
+<p>后续在 ConnectionHandle#process 处下一个断点</p>
+<p><img src="/./../images/image-20261125122924993.png" alt="image-20261125122924993"></p>
+<p>一路跟进到 Http11processor#service</p>
+<p><img src="/./../images/image-20261125133234869.png" alt="image-20261125133234869"></p>
+<p>paeseRequestLine, 这里解析报文字节</p>
+<p><img src="/./../images/image-20261125132019845.png" alt="image-20261125132019845"></p>
+<p>类似：[‘G’,’E’,’T’,’(space)’,’&#x2F;‘,……\r\n …..]   (CRLF)</p>
+<p>接着进入 parseHeaders, 内部进入 parseHeader</p>
+<p><img src="/./../images/image-20261125133451187.png" alt="image-20261125133451187"></p>
+<p>大概逻辑是通过 CRLF 来判断切分字段，最后成功解析出来请求 method，请求 url 等等;</p>
+<p>那么接下来肯定会想着把解析出来的内容分发给容器，然后容器内部调用对应的 service, 接下来跟进这个过程</p>
+<p>在跟进上述 http 请求解析的过程中，我有留意到 dispatch</p>
+<p><img src="/./../images/image-20261125135715642.png" alt="image-20261125135715642"></p>
+<p>dispatch 往往用来分发请求的(但这里似乎没用上)，也是找到正确的调用栈链了</p>
+<p><img src="/./../images/image-20261125141909212.png" alt="image-20261125141909212"></p>
+<p>前文提到解析完内容</p>
+<p><img src="/./../images/image-20261125142147855.png" alt="image-20261125142147855"></p>
+<p>接下来调用 StandardEngineValve.invoke(), 注释中提到是一个实现 StandardEngine 基本行为的阀门，可能仅在处理 http 请求中使用；</p>
+<p><img src="/./../images/image-20261125144025637.png" alt="image-20261125144025637"></p>
+<p>进入是一个日志打印，我们继续跟进下一个 invoke, 是一个差错检查；我们继续跟进</p>
+<p><img src="/./../images/image-20261125144440999.png" alt="image-20261125144440999"></p>
+<p>注释说明，根据 url 来选择对应的上下文来处理</p>
+<p>继续跟进 invoke, AuthenticatorBase 类，注释说明用来强制执行 web 应用描述符中的 &lt; security-constraint &gt; 元素; 我们继续跟进</p>
+<p><img src="/./../images/image-20261125145542673.png" alt="image-20261125145542673"></p>
+<p>注释中提到，该方法根据 url 选择适当的子包装器来处理这个请求</p>
+<p>看到代码中的规定，不允许 url 中存在 WEB-INF or META-INF；接着获取包装器，继续跟进 invoke</p>
+<p><img src="/./../images/image-20261125145845800.png" alt="image-20261125145845800"></p>
+<p>该方法用来调用我们管理的 servlet.内部创建了 filterChain，接着调用 doFilter; 我们直接看最后的调用 service</p>
+<p><img src="/./../images/image-20261125152945682.png" alt="image-20261125152945682"></p>
+<p>如果你看了我之前《Servlet &#x2F; Filter &#x2F; Listener 生命周期》文章。那么就熟悉这个 service, HttpServlet 重写了这个方法; 那么接下来就是进入 HttpServlet</p>
+<p><img src="/./../images/image-20261125153811516.png" alt="image-20261125153811516"></p>
+<p>最后就成功调用 HelloServlet 的 doGet 方法</p>
+<p><img src="/./../images/image-20261125153913687.png" alt="image-20261125153913687"></p>
+<blockquote>
+<p>在这个过程中有个问题忽略了，就是上文的 servlet 是怎么确认为 HelloServlet？</p>
+</blockquote>
+<p>我们注意这样的注解  @WebServlet(name &#x3D; “helloServlet”, value &#x3D; “&#x2F;hello-servlet”)</p>
+<p><img src="/./../images/image-20261126122639372.png" alt="image-20261126122639372"></p>
+<p>在一开始的《基础开发知识》中提到 spring boot 中提到，容器在启动时会自动扫描配置类；tomcat 容器在启动时扫描这个注解类，将对应的 url 和 servlet 映射，接下来跟进一下这个过程</p>
+<p>在 org.apache.catalina.startup.ContextConfig()方法</p>
+<p><img src="/./../images/image-20261126190002987.png" alt="image-20261126190002987"></p>
+<p>会遍历.class 文件，如果存在以下三种注解会进入到不同的方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&quot;Ljavax/servlet/annotation/WebServlet;&quot;<br>&quot;Ljavax/servlet/annotation/WebFilter;&quot;<br>&quot;Ljavax/servlet/annotation/WebListener;&quot;<br></code></pre></td></tr></table></figure>
+
+<p><img src="/./../images/image-20261126192105566.png" alt="image-20261126192105566"></p>
+<p>跟进 processAnnotationWebServlet</p>
+<p><img src="/./../images/image-20261126194055364.png" alt="image-20261126194055364"></p>
+<p>这里将路径和对应的 servlet 添加到表中</p>
+<p><img src="/./../images/image-20261126194217563.png" alt="image-20261126194217563"></p>
+<p>以上是我们跟进 Connector 构造中遇到的，我们站在自己的角度，自然而然会冒出一些问题再区解决。这里形成小小的闭环</p>
+<p>在上述过程中，我们不知不觉就过了一遍</p>
+<p><img src="/./../images/img_1.png" alt="核心类图"></p>
+<h2 id="细说Tomcat启动过程"><a href="#细说Tomcat启动过程" class="headerlink" title="细说Tomcat启动过程"></a>细说Tomcat启动过程</h2><p>在上面的组件分析，我们是宏大的走完了tomcat启动到请求的流程；现在我们抽丝剥茧，逐一击破</p>
+<p>org.apache.catalina.startup.Bootstrap的mian方法</p>
+<p><img src="/./../images/image-20261127144634298.png" alt="image-20261127144634298"></p>
+<p>注释中说明，传入的参数是将要执行的命令  这里是start</p>
+<p>comment :  &#x2F;&#x2F; Don’t set daemon until init() has completed —— 不要在init()完成前set deamon。这个是防止其他线程发现daemon ！&#x3D; null时，比如调用stop；执行时发现这个daemon还是个空壳。</p>
+<blockquote>
+<p>但我的问题是synchronized进行了互斥锁，保证同一时间只有一个线程可以进入，如果线程a先进入，即便先赋值daemon &#x3D; bootstrap，再init,也不会影响后续的线程b</p>
+</blockquote>
+<p>这里这样解释，如果init()运行成功，当然对后续的线程不受影响；但是这里考虑了另一个场景，如果init()失败，你先赋值daemon &#x3D; bootstrap，那么下一个线程就会直接进入else代码块了。所以源码中不但没有先赋值deamon，还对init这个方法作了差错检查。</p>
+<p>接下来我们进入init()方法</p>
+<p><img src="/./../images/image-20261127151734112.png" alt="image-20261127151734112"></p>
+<p>intiClassLoaders(), 初始化多个类加载器，commonLoader，catalinaLoader和sharedLoader</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">private void initClassLoaders() &#123;<br>    try &#123;<br>        commonLoader = createClassLoader(&quot;common&quot;, null);<br>        if (commonLoader == null) &#123;<br>            // no config file, default to this loader - we might be in a &#x27;single&#x27; env.<br>            commonLoader = this.getClass().getClassLoader();<br>        &#125;<br>        catalinaLoader = createClassLoader(&quot;server&quot;, commonLoader);<br>        sharedLoader = createClassLoader(&quot;shared&quot;, commonLoader);<br>    &#125; catch (Throwable t) &#123;<br>        handleThrowable(t);<br>        log.error(&quot;Class loader creation threw exception&quot;, t);<br>        System.exit(1);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>commonLoader是一个公共加载器。这里设置父类为null(按道理，父类加载器应该是系统类加载器或者是扩展类加载器, 所以这明显违背了类加载器的双亲委派模型)；接下来跟进createClassLoader</p>
+<p><img src="/./../images/image-20261127152748269.png" alt="image-20261127152748269"></p>
+<p>先是在<code>/org/apache/catalina/startup/catalina.properties </code>配置文件中获取 lib 仓库和 jar 包位置；同时catalina.properties支持远程加载</p>
+<p>接下来进入ClassLoaderFactory.createClassLoader，前面都是一些处理array(array 中是 jar 包的地址)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">return AccessController.doPrivileged((PrivilegedAction&lt;URLClassLoader&gt;) () -&gt; &#123;<br>    if (parent == null) &#123;<br>        return new URLClassLoader(array);<br>    &#125; else &#123;<br>        return new URLClassLoader(array, parent);<br>    &#125;<br>&#125;);<br></code></pre></td></tr></table></figure>
+
+<p>这里调用URLClassLoader来构造,意味着前面自定义的构造器都是URLClassLoader</p>
+<p>回到intiClassLoaders()，接下来判断commonLoader 是否为 null。原因是这里没有设置父加载器，如果CatalinaProperties.getProperty没有common.loader就会返回null；后续会调用<code>this.getClass().getClassLoader()</code> 就是<strong>加载 <code>Bootstrap</code> 类的那个加载器</strong>；继续初始化 catalinaloader 和 sharedLoader 两个类加载器, 同样调用 createClassLoader 方法, 不同的是, 他们的父类加载器不是 null, 而是上面的 common 类加载器</p>
+<p>回到init()方法，接下来将 catalinaLoader 类加载器设置为当前线程上下文类加载器；接着进入securityClassLoad，内部会加载如下的类</p>
+<p><img src="/./../images/image-20261127162107966.png" alt="image-20261127162107966"></p>
+<p>回到init(),先创建一个startupClass，然后实例一个startupInstance对象</p>
+<p><img src="/./../images/image-20261127162520249.png" alt="image-20261127162520249"></p>
+<p>接着通过反射调用了一个setParentClassLoader方法，参数是sharedLoader</p>
+<p>回到main方法，接下来通过对应的命令进入不同的代码块</p>
+<p><img src="/./../images/image-20261127163419587.png" alt="image-20261127163419587"></p>
+<p>这里setAwait内部会反射调用catalinaDaemon.setAwait()，前面初始化中catalinaDaemon&#x3D;startupInstance，来自Catalina;同样的后续的load(),start()都是通过反射执行Catalina类中的方法</p>
+<p><img src="/./../images/image-20261127165034369.png" alt="image-20261127165034369"></p>
+<p>接着我们跟进parseServerXml，这里和上面组件分析形成了闭环，这里是解析server.xml;但内部有很多的细节我们在这说<img src="/./../images/image-20261127183843981.png" alt="image-20261127183843981"></p>
+<p>getConfigFile()获取server.xml的相对路径，那么getCatalinaBaseFile()获取基准路径。configFile()则是把路径解析成实际 File 对象</p>
+<p>接着进入判断，useGeneratedCode模式是指用生成代码代替配置文件</p>
+<p>后面开始createStartDigester()，创建了一些map和list对象用于存储属性；接下来注册了一张规则表</p>
+<p><img src="/./../images/image-20261127190516429.png" alt="image-20261127190516429"></p>
+<p>似乎很规则般的的三个一组</p>
+<p>我们跟进addObjectCreate方法，内部调用addRule(pattern, new ObjectCreateRule(className, attributeName));把类名和属性名绑定，并将这个绑定与对应的pattern绑定；而addSetNext则是将setServer和org.apache.catalina.Server绑定。后续流程如此</p>
+<p>接着digester.push(this)，压入Catalina对象；然后进入digester.parse(inputSource)，内部获取getXMLReader()，执行parse,这里是   SAX（Simple API for XML）是事件驱动的流式解析，即从头到尾顺序扫描</p>
+<p>这里中间的调用过程就不重复说了。不过这里提一嘴AbstractSAXParser类，后续的startElement和endElement就是在这里交互进行的</p>
+<p>我们知道解析过程在Digester.startElement()</p>
+<p><img src="/./../images/image-20261127203436854.png" alt="image-20261127203436854"></p>
+<p>看到上图的rules内容是不是很熟悉，就是我们前文提到的规则表；这里的matches是一个规则匹配栈，前面通过解析xml获取对应的匹配值，这里是Server,自然在rules中找到对应的匹配规则；最后压入栈中，然后调用rule.begin方法</p>
+<p><img src="/./../images/image-20261127204420827.png" alt="image-20261127204420827"></p>
+<p>这里同样压入栈，不过压入的为对象(对象栈)</p>
+<p>当调用Digester.endElement()</p>
+<p><img src="/./../images/image-20261127212225652.png" alt="image-20261127212225652"></p>
+<p>这里先弹出规则匹配栈</p>
+<p>我们跟进rule.end</p>
+<p><img src="/./../images/image-20261127212945081.png" alt="image-20261127212945081"></p>
+<p>这里peek()出栈，此时的对象栈如图</p>
+<ul>
+<li>xxxxxListerner</li>
+<li>StandardServer</li>
+</ul>
+<p>正对应着serve.xml</p>
+<p><img src="/./../images/image-20261128134426639.png" alt="image-20261128134426639"></p>
+<p>接下来调用IntrospectionUtils.callMethod1,  IntrospectionUtils类就是包装反射的工具，这里调用的方法是addLifecycleListener，参数是VersionLoggerListener；然后类是StandardServer</p>
+<p>这里涉及一个Lifecycle，即生命周期；我们需要从Catalina.load()讲起，假设前面的xml解析完成；接下来进入getServer().init();</p>
+<p><img src="/./../images/image-20261128141642734.png" alt="image-20261128141642734"></p>
+<p>我们先跟进</p>
+<p><img src="/./../images/image-20261128143046014.png" alt="image-20261128143046014"></p>
+<p>这是典型的模板方法模式，父类通过final规定了算法骨架，子类只能实现留出来的 <code>initInternal()</code> 钩子</p>
+<p>接下来跟进看看 StandardServer 是如何实现 initInternal 方法</p>
+<p><img src="/./../images/image-20261128143914314.png" alt="image-20261128143914314"></p>
+<p>首先调用父类的initInternal() 方法；核心就是把组件注册进 JMX</p>
+<p><img src="/./../images/image-20261128144007724.png" alt="image-20261128144007724"></p>
+<p>首先获取 MBeanServer，父类会调用register 方法，该方法会将容器注册到 MBeanServer；这里跟进register</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">protected final ObjectName register(Object obj, String objectNameKeyProperties) &#123;<br><br>    // Construct an object name with the right domain<br>    StringBuilder name = new StringBuilder(getDomain());<br>    name.append(&#x27;:&#x27;);<br>    name.append(objectNameKeyProperties);<br><br>    ObjectName on = null;<br><br>    try &#123;<br>        on = new ObjectName(name.toString());<br>        Registry.getRegistry(null).registerComponent(obj, on, null);<br>    &#125; catch (Exception e) &#123;<br>        log.warn(sm.getString(&quot;lifecycleMBeanBase.registerFail&quot;, obj, name), e);<br>    &#125;<br><br>    return on;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>方法内部核心方法是 Registry. registerComponent</p>
+<p><img src="/./../images/image-20261128163936919.png" alt="image-20261128163936919"></p>
+<p>先通过反射获取bean的类型，创建一个DynamicMBean ；然后调用MBeanServer.registerMBean() 方法来注册；这里Mbean的name为 Catalina:type&#x3D;Server。</p>
+<blockquote>
+<p>写到这里会疑惑，什么是JMX,  JMX怎么管理这些bean</p>
+</blockquote>
+<p>JMX是一个<strong>是一个可以为Java应用程序或系统植入远程管理功能的框架</strong></p>
+<p><img src="/./../images/img.png" alt="img"></p>
+<ul>
+<li>Probe Level：负责资源的检测（获取信息），包含MBeans，通常也叫做Instrumentation Level。MX管理构件（MBean）分为四种形式，分别是标准管理构件（Standard MBean）、动态管理构件（Dynamic MBean）、开放管理构件(Open Mbean)和模型管理构件(Model MBean)。</li>
+<li>Agent Level：即MBeanServer，是JMX的核心，负责连接Mbeans和应用程序。</li>
+<li>Remote Management Level：通过connectors和adaptors来远程操作MBeanServer，常用的控制台，例如JConsole、VisualVM(等会我们就要用这个)等</li>
+</ul>
+<p>容器注册差不多到这，回到Bootstrap类，接下来调用 Catalina 的 start 方法</p>
+<p><img src="/./../images/image-20261128181343038.png" alt="image-20261128181343038"></p>
+<p>这里调用getServer().start(),具体实现在LifecycleBase类，内部调用StandardServer.startInternal()</p>
+<p>事件监听器</p>
+<p><img src="/./../images/image-20261128184252892.png" alt="image-20261128184252892"></p>
+<p>监听器将根据这个事件的类型做出响应，然后回到StandardServer.startInternal()</p>
+<p>循环启动我们定义的服务</p>
+<p><img src="/./../images/image-20261128184426344.png" alt="image-20261128184426344"></p>
+<p>Server 会启动 services 数组中的所有 Service 组件（目前这里只有一个）</p>
+<p>明天重新回顾一下</p>
+<h1 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h1><p><a target="_blank" rel="noopener" href="http://thinkinjava.cn/">http://thinkinjava.cn/</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/erosion2020/p/18573756">https://www.cnblogs.com/erosion2020/p/18573756</a></p>
+
   </div>
 </article>
 
@@ -202,21 +501,21 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="toc-number">2.</span> <span class="toc-text">环境搭建</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Catalina"><span class="toc-number">3.</span> <span class="toc-text">Catalina</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E5%88%86%E6%9E%90-%E2%80%94%E2%80%94-%E8%BF%9E%E6%8E%A5%E5%99%A8-Connector"><span class="toc-number">3.1.</span> <span class="toc-text">组件分析 —— 连接器 Connector</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%86%E8%AF%B4Tomcat%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B"><span class="toc-number">3.2.</span> <span class="toc-text">细说Tomcat启动过程</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">4.</span> <span class="toc-text">参考</span></a></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/11/13/blog64/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/11/13/blog64/&text=blog64"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/11/13/blog64/&is_video=false&description=blog64"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=blog64&body=Check out this article: https://q1ng-li.github.io/2026/11/13/blog64/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=blog64"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/11/13/blog64/&name=blog64&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/11/13/blog64/&text=深入理解Tomcat"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/11/13/blog64/&is_video=false&description=深入理解Tomcat"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=深入理解Tomcat&body=Check out this article: https://q1ng-li.github.io/2026/11/13/blog64/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/11/13/blog64/&title=深入理解Tomcat"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/11/13/blog64/&name=深入理解Tomcat&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
