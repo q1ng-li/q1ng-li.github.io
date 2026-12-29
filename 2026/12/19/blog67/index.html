@@ -6,15 +6,84 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta property="og:type" content="article">
-<meta property="og:title" content="blog67">
+    <meta name="description" content="序Spring Boot 构建在 Spring Framework 之上，不提供新的 IoC&#x2F;AOP 能力，而是通过自动配置（按条件装配 Bean）、起步依赖（starter 聚合依赖版本）、内嵌容器（Tomcat 从独立服务器变成项目依赖）、外部化配置（yml &#x2F; 环境变量 &#x2F; 命令行覆盖默认值）让 Spring 开箱即用 这篇内容偏开发 基础入门SpringBoo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Springboot2">
 <meta property="og:url" content="https://q1ng-li.github.io/2026/12/19/blog67/index.html">
 <meta property="og:site_name" content="q1ng">
+<meta property="og:description" content="序Spring Boot 构建在 Spring Framework 之上，不提供新的 IoC&#x2F;AOP 能力，而是通过自动配置（按条件装配 Bean）、起步依赖（starter 聚合依赖版本）、内嵌容器（Tomcat 从独立服务器变成项目依赖）、外部化配置（yml &#x2F; 环境变量 &#x2F; 命令行覆盖默认值）让 Spring 开箱即用 这篇内容偏开发 基础入门SpringBoo">
 <meta property="og:locale" content="ch_CN">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261219143941936.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261219165102163.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261219182052822.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261219183001352.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261219183040260.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261219183117441.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261220120642911.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261220121208418.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261220124251736.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261220125022928.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261220150438925.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221122840911.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221123134601.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221120446535.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221130137468.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221164114819.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/3947d09636d056c2a66cb403216dd4e5.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221170910586.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221171337125.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221182007189.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221183517243.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221183137624.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221183851347.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221184727791.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261221185123764.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222185251515.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222190052155.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222190907315.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222191059836.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222191306557.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222191752114.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222191710809.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222202100988.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222202719690.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222203430886.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222204238961.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222204547781.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261222204857122.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223130433514.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223123630681.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223132405796.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223133656869.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223133820197.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223185026568.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223190041887.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223190403417.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223191533342.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223191623872.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261223192701113.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261225120713391.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/523693b1b5195c6dce9ba91fe1dd8f6c.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261225180623475.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261225180827612.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261225181521911.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261225183243450.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261225184303303.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261228181810274.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229125005146.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229132322656.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229133638435.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229134557063.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229135222066.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229135845011.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229140620042.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261229141851482.png">
 <meta property="article:published_time" content="2026-12-19T05:02:20.000Z">
-<meta property="article:modified_time" content="2026-12-19T05:02:20.757Z">
+<meta property="article:modified_time" content="2026-12-29T06:41:36.290Z">
 <meta property="article:author" content="q1ng">
+<meta property="article:tag" content="Java安全">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://q1ng-li.github.io/images/image-20261219143941936.png">
     
     
         
@@ -34,7 +103,7 @@
         
     
     <!-- title -->
-    <title>blog67</title>
+    <title>Springboot2</title>
     <!-- styles -->
     
 <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
@@ -127,20 +196,20 @@
     <div id="share" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/12/19/blog67/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/12/19/blog67/&text=blog67"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/12/19/blog67/&is_video=false&description=blog67"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=blog67&body=Check out this article: https://q1ng-li.github.io/2026/12/19/blog67/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/12/19/blog67/&name=blog67&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/12/19/blog67/&text=Springboot2"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/12/19/blog67/&is_video=false&description=Springboot2"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Springboot2&body=Check out this article: https://q1ng-li.github.io/2026/12/19/blog67/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/12/19/blog67/&name=Springboot2&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
     <div id="toc">
-      
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8"><span class="toc-number">2.</span> <span class="toc-text">基础入门</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#SpringBoot%E7%89%B9%E7%82%B9"><span class="toc-number">2.1.</span> <span class="toc-text">SpringBoot特点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%B9%E5%99%A8%E5%8A%9F%E8%83%BD"><span class="toc-number">2.2.</span> <span class="toc-text">容器功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E6%B7%BB%E5%8A%A0"><span class="toc-number">2.2.1.</span> <span class="toc-text">组件添加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%AF%BC%E5%85%A5"><span class="toc-number">2.2.2.</span> <span class="toc-text">配置导入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E7%BB%91%E5%AE%9A"><span class="toc-number">2.2.3.</span> <span class="toc-text">配置绑定</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8E%9F%E7%90%86"><span class="toc-number">2.3.</span> <span class="toc-text">自动配置原理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%80%E5%8F%91%E6%80%9D%E8%B7%AF"><span class="toc-number">2.4.</span> <span class="toc-text">开发思路</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Lombok"><span class="toc-number">2.4.1.</span> <span class="toc-text">Lombok</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#dev-tools"><span class="toc-number">2.4.2.</span> <span class="toc-text">dev-tools</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Spring-Initailizr"><span class="toc-number">2.4.3.</span> <span class="toc-text">Spring Initailizr</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="toc-number">3.</span> <span class="toc-text">核心功能</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-number">3.1.</span> <span class="toc-text">配置文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Web%E5%BC%80%E5%8F%91"><span class="toc-number">3.2.</span> <span class="toc-text">Web开发</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringMVC"><span class="toc-number">3.2.1.</span> <span class="toc-text">SpringMVC</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%80%E5%8D%95%E5%8A%9F%E8%83%BD%E5%88%86%E6%9E%90"><span class="toc-number">3.2.2.</span> <span class="toc-text">简单功能分析</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90"><span class="toc-number">3.2.2.1.</span> <span class="toc-text">静态资源</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%AC%A2%E8%BF%8E%E9%A1%B5%E6%94%AF%E6%8C%81"><span class="toc-number">3.2.2.2.</span> <span class="toc-text">欢迎页支持</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89Favicon"><span class="toc-number">3.2.2.3.</span> <span class="toc-text">自定义Favicon</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0%E5%A4%84%E7%90%86"><span class="toc-number">3.2.3.</span> <span class="toc-text">请求参数处理</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E6%98%A0%E5%B0%84"><span class="toc-number">3.2.3.1.</span> <span class="toc-text">请求映射</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E6%98%A0%E5%B0%84%E5%8E%9F%E7%90%86"><span class="toc-number">3.2.3.2.</span> <span class="toc-text">请求映射原理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%99%AE%E9%80%9A%E5%8F%82%E6%95%B0%E5%92%8C%E5%8F%82%E6%95%B0%E6%B3%A8%E8%A7%A3"><span class="toc-number">3.2.3.3.</span> <span class="toc-text">普通参数和参数注解</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%8D%E5%BA%94%E5%A4%84%E7%90%86"><span class="toc-number">3.2.4.</span> <span class="toc-text">响应处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%86%E5%9B%BE%E8%A7%A3%E6%9E%90%E5%92%8C%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E"><span class="toc-number">3.2.5.</span> <span class="toc-text">视图解析和模板引擎</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Thymeleaf%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E"><span class="toc-number">3.2.5.1.</span> <span class="toc-text">Thymeleaf模板引擎</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8B%A6%E6%88%AA%E5%99%A8"><span class="toc-number">3.2.6.</span> <span class="toc-text">拦截器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">3.2.7.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86"><span class="toc-number">3.2.8.</span> <span class="toc-text">异常处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Web%E5%8E%9F%E7%94%9F%E7%BB%84%E4%BB%B6%E6%B3%A8%E5%85%A5"><span class="toc-number">3.2.9.</span> <span class="toc-text">Web原生组件注入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE"><span class="toc-number">3.2.10.</span> <span class="toc-text">数据访问</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%87%E6%A0%87%E7%9B%91%E6%8E%A7-SpringBoot-Actuator%E4%B8%8EEndpoint"><span class="toc-number">3.2.11.</span> <span class="toc-text">指标监控-SpringBoot Actuator与Endpoint</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SpringBoot%E5%8E%9F%E7%90%86"><span class="toc-number">3.3.</span> <span class="toc-text">SpringBoot原理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringBoot%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B"><span class="toc-number">3.3.1.</span> <span class="toc-text">SpringBoot启动过程</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">4.</span> <span class="toc-text">参考</span></a></li></ol>
     </div>
   </span>
 </div>
@@ -152,7 +221,7 @@
   <header>
     
     <h1 class="posttitle" itemprop="name headline">
-        blog67
+        Springboot2
     </h1>
 
 
@@ -168,13 +237,545 @@
 
 
       
+    <div class="article-tag">
+        <i class="fa fa-tag"></i>
+        <a class="tag-link-link" href="/tags/Java%E5%AE%89%E5%85%A8/" rel="tag">Java安全</a>
+    </div>
+
 
     </div>
   </header>
   
 
   <div class="content" itemprop="articleBody">
-    
+    <h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p>Spring Boot 构建在 Spring Framework 之上，不提供新的 IoC&#x2F;AOP 能力，而是通过<strong>自动配置</strong>（按条件装配 Bean）、<strong>起步依赖</strong>（starter 聚合依赖版本）、<strong>内嵌容器</strong>（Tomcat 从独立服务器变成项目依赖）、<strong>外部化配置</strong>（yml &#x2F; 环境变量 &#x2F; 命令行覆盖默认值）让 Spring 开箱即用</p>
+<p>这篇内容偏开发</p>
+<h1 id="基础入门"><a href="#基础入门" class="headerlink" title="基础入门"></a>基础入门</h1><h2 id="SpringBoot特点"><a href="#SpringBoot特点" class="headerlink" title="SpringBoot特点"></a>SpringBoot特点</h2><ul>
+<li>简化配置</li>
+</ul>
+<p>配置的修改都可以在 application.properties 这同一个文件上进行修改</p>
+<ul>
+<li>简化部署</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;build&gt;<br>    &lt;plugins&gt;<br>        &lt;plugin&gt;<br>            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;&lt;/plugin&gt;<br>    &lt;/plugins&gt;<br>&lt;/build&gt;<br></code></pre></td></tr></table></figure>
+
+<p>可以直接导出可执行的fat jar包</p>
+<p><img src="/./../images/image-20261219143941936.png" alt="image-20261219143941936"></p>
+<ul>
+<li>依赖管理</li>
+</ul>
+<p>父项目作依赖管理</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;parent&gt;<br>    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;<br>    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;<br>    &lt;version&gt;2.3.4.RELEASE&lt;/version&gt;<br>&lt;/parent&gt;<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>这里的父项目如何依赖管理?</p>
+</blockquote>
+<p>我们ctrl单击进入spring-boot-starter-parent，发现还存在 &lt;parent&gt;</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;parent&gt;<br>  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;<br>  &lt;artifactId&gt;spring-boot-dependencies&lt;/artifactId&gt;<br>  &lt;version&gt;2.3.4.RELEASE&lt;/version&gt;<br>&lt;/parent&gt;<br></code></pre></td></tr></table></figure>
+
+<p>跟进发现properties内定义了常见依赖jar</p>
+<p><img src="/./../images/image-20261219165102163.png" alt="image-20261219165102163"></p>
+<p>即开发中的依赖版本无需关注版本号，在父项目中定义；如果需要自定义版本号，则需要在当前项目中重写版本号</p>
+<ul>
+<li>自动配置</li>
+</ul>
+<p><strong>自动配置Tomcat容器</strong></p>
+<p>​      引入Tomcat依赖；配置Tomcat</p>
+<p><strong>自动配置好springMVC自动配置好Web常见功能，如：字符编码</strong></p>
+<p>​      引入SpringMVC全套组件；自动配置常用组件</p>
+<h2 id="容器功能"><a href="#容器功能" class="headerlink" title="容器功能"></a>容器功能</h2><p>SpringApplication.run 创建 IoC容器</p>
+<p><strong>IoC 容器是一个负责替你创建对象、组装依赖并管理对象生命周期的运行时环境</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">/**<br> * 主程序类<br> * @SpringBootApplication: 这是一个SpringBoot应用<br> */<br>@SpringBootApplication<br>public class MainApplication &#123;<br>    public static void main(String[] args) &#123;<br><br>        /**<br>         * SpringApplication.run(...) 是启动入口，负责创建 IoC 容器、扫描你的组件、执行自动配置，并启动内嵌 Tomcat，然后返回这个容器。<br>         */<br>        ConfigurableApplicationContext cact = SpringApplication.run(MainApplication.class,args);<br><br>        //从容器中获取组件<br>        cact.getBean(&quot;user01&quot;, User.class);<br><br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+
+
+<h3 id="组件添加"><a href="#组件添加" class="headerlink" title="组件添加"></a>组件添加</h3><p>①  @Configuration</p>
+<p>基本使用 @Configuration+ @Bean</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.config;<br><br>import com.q1ng.bean.Pet;<br>import com.q1ng.bean.User;<br>import org.springframework.context.annotation.Bean;<br>import org.springframework.context.annotation.Configuration;<br><br><br>/**<br> * 配置类里面使用@Bean标注在方法上给容器注册组件<br> * 配置类本身也是组件<br> */<br><br>@Configuration  //这是一个配置类 == 配置文件<br>public class Myconfig &#123;<br>    @Bean // 给容器添加组件，方法名作为组件id.返回类型即组件类型<br>    public User user01()&#123;<br>      return new User(&quot;Bob&quot;,20) ;<br>    &#125;<br><br>    @Bean<br>    public Pet pet01()&#123;<br>        return new Pet(&quot;tomcat&quot;);<br>    &#125;<br><br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>Full和Lite模式</p>
+<p>前者是全配置，后者是轻量级配置</p>
+<p>@Configuration(proxyBeanMethods &#x3D; true)，外部调用组件都会优先从容器张寻找；反之，proxyBeanMethods &#x3D; false,外部每次调用都会产生新的对象</p>
+<p>②  @Component</p>
+<p>③  @Controller</p>
+<p>④  @Service</p>
+<p>⑤  @Import</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@Import(&#123;User.class, Pet.class, DBHelper.class&#125;)<br></code></pre></td></tr></table></figure>
+
+<p>给容器自动创建组件</p>
+<p>⑥  @Conditional</p>
+<p>条件装配：满足Conditional指定的条件，则进行组件注入</p>
+<p><img src="/./../images/image-20261219182052822.png" alt="image-20261219182052822"></p>
+<h3 id="配置导入"><a href="#配置导入" class="headerlink" title="配置导入"></a>配置导入</h3><p>@ImportResource(“classpath:beans.xml”)</p>
+<h3 id="配置绑定"><a href="#配置绑定" class="headerlink" title="配置绑定"></a>配置绑定</h3><p>读取properties文件中的内容，并且封装到JavaBean中，以供使用</p>
+<p>先配置</p>
+<p><img src="/./../images/image-20261219183001352.png" alt="image-20261219183001352"></p>
+<p>配置绑定</p>
+<p><img src="/./../images/image-20261219183040260.png" alt="image-20261219183040260"></p>
+<p>封装使用</p>
+<p><img src="/./../images/image-20261219183117441.png" alt="image-20261219183117441"></p>
+<p>@ConfigurationProperties</p>
+<p>@EnableConfigurationProperties+@ConfigurationProperties</p>
+<p>@Component+@ConfigurationProperties</p>
+<h2 id="自动配置原理"><a href="#自动配置原理" class="headerlink" title="自动配置原理"></a>自动配置原理</h2><p>@SpringBootApplication的作用</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@SpringBootConfiguration<br>@EnableAutoConfiguration<br>@ComponentScan(excludeFilters = &#123; @Filter(type = FilterType.CUSTOM, classes = TypeExcludeFilter.class),<br>       @Filter(type = FilterType.CUSTOM, classes = AutoConfigurationExcludeFilter.class) &#125;)<br>public @interface SpringBootApplication &#123;<br></code></pre></td></tr></table></figure>
+
+<p>@SpringBootConfiguration</p>
+<p>这里声明也是一个@Configuration 配置类</p>
+<p><img src="/./../images/image-20261220120642911.png" alt="image-20261220120642911"></p>
+<p>@EnableAutoConfiguration</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@AutoConfigurationPackage<br>@Import(AutoConfigurationImportSelector.class)<br>public @interface EnableAutoConfiguration &#123;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>跟进@AutoConfigurationPackage，内部导入AutoConfigurationPackages.Registrar.class</p>
+<p><img src="/./../images/image-20261220121208418.png" alt="image-20261220121208418"></p>
+<p>利用Registrar给容器导入一系列组件</p>
+<p><img src="/./../images/image-20261220124251736.png" alt="image-20261220124251736"></p>
+<p>跟进发现会将com.q1ng中的包注册</p>
+<p>接着跟进AutoConfigurationImportSelector</p>
+<p>通过导入META-INF&#x2F;spring.factories中的配置（spring-antoconfigure），</p>
+<p><img src="/./../images/image-20261220125022928.png" alt="image-20261220125022928"></p>
+<p>当然，自动配置类是否生效还要看相关注解是否满足条件</p>
+<p>@ComponentScan</p>
+<p>指定扫描哪些包</p>
+<h2 id="开发思路"><a href="#开发思路" class="headerlink" title="开发思路"></a>开发思路</h2><ul>
+<li>引入场景依赖</li>
+</ul>
+<p>spring-boot-starter-*，其中 * 代表某种特定类型的应用程序；比如spring-boot-starter-web</p>
+<ul>
+<li>自动配置</li>
+</ul>
+<p>导入的场景往往在底层会进行组件配置；当然自定义添加或者替换组件</p>
+<h3 id="Lombok"><a href="#Lombok" class="headerlink" title="Lombok"></a>Lombok</h3><p>简化JavaBean开发</p>
+<p>引入依赖</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;<br>    &lt;artifactId&gt;lombok&lt;/artifactId&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+<p>安装lombok插件</p>
+<p><img src="/./../images/image-20261220150438925.png" alt="image-20261220150438925"></p>
+<p>使用</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.bean;<br><br>import lombok.AllArgsConstructor;<br>import lombok.Data;<br>import lombok.NoArgsConstructor;<br>import lombok.ToString;<br><br>@ToString    //编译时自动生成ToString方法<br>@Data   // 实现getter/setter方法;<br>@NoArgsConstructor// 无参构造器<br>@AllArgsConstructor //有参构造器<br>public class Car &#123;<br>    private Integer price;<br>    private String brand;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>@Slf4j  提供日志功能</p>
+<h3 id="dev-tools"><a href="#dev-tools" class="headerlink" title="dev-tools"></a>dev-tools</h3><p>依赖</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;<br>    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;<br>    &lt;optional&gt;true&lt;/optional&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>ctrl+F9重新加载；JRebel热更新</p>
+<h3 id="Spring-Initailizr"><a href="#Spring-Initailizr" class="headerlink" title="Spring Initailizr"></a>Spring Initailizr</h3><p>项目启动时自动初始化一个SpringBoot</p>
+<h1 id="核心功能"><a href="#核心功能" class="headerlink" title="核心功能"></a>核心功能</h1><h2 id="配置文件"><a href="#配置文件" class="headerlink" title="配置文件"></a>配置文件</h2><p>properties</p>
+<p>yaml,适合做以数据为中心的配置文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">person:<br>  username: admin<br>  age: 18<br>  birth: 2019/12/21<br>  #  interests:[basketball,socker]<br>  interests:<br>   -basketball<br>   -socker<br>  pet:<br>   name: huang<br>   weight: 9.9<br></code></pre></td></tr></table></figure>
+
+
+
+<h2 id="Web开发"><a href="#Web开发" class="headerlink" title="Web开发"></a>Web开发</h2><h3 id="SpringMVC"><a href="#SpringMVC" class="headerlink" title="SpringMVC"></a>SpringMVC</h3><p>大多场景都会自动配置，无需额外配置</p>
+<h3 id="简单功能分析"><a href="#简单功能分析" class="headerlink" title="简单功能分析"></a>简单功能分析</h3><h4 id="静态资源"><a href="#静态资源" class="headerlink" title="静态资源"></a>静态资源</h4><p>静态资源目录</p>
+<p>类路径下 <code>/static</code> (<code>/public</code> or <code>/resource</code> or  <code>/META-INF/resource</code>)</p>
+<p>项目启动后可以访问当前项目根路径，可以访问静态资源目录下的文件</p>
+<p>此外可以通过static-path-pattern来自定义路径</p>
+<blockquote>
+<p>为什么网站会定位到这些静态资源路径</p>
+</blockquote>
+<p>首先，springboot启动默认加载一些自动配置类；对于web场景，springmvc功能的自动配置类 <code>WebMvcAutoConfiguration</code> </p>
+<p>内部 addResourceHandlers</p>
+<p><img src="/./../images/image-20261221122840911.png" alt="image-20261221122840911"></p>
+<p>首先这里有一个resourceProperties，定义了静态路径</p>
+<p><img src="/./../images/image-20261221123134601.png" alt="image-20261221123134601"></p>
+<p>这里的isAddMappings可以禁用静态资源路径；cachePeriod用来决定缓存时间</p>
+<p>添加映射表  访问路径是 &#x2F;webjars&#x2F;**  –》  会去&#x2F;META-INF&#x2F;resources&#x2F;webjars&#x2F; 寻找资源</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">if (!registry.hasMappingForPattern(&quot;/webjars/**&quot;)) &#123;		customizeResourceHandlerRegistration(registry.addResourceHandler(&quot;/webjars/**&quot;)<br>.addResourceLocations(&quot;classpath:/META-INF/resources/webjars/&quot;)			.setCachePeriod(getSeconds(cachePeriod)).setCacheControl(cacheControl));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>还有一个mvcProperties，获取了staticPathPattern</p>
+<p>如果访问路径是 &#x2F;**  —》 则会从resourceProperties.getStaticLocations()获取资源，即上面四个静态路径</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">if (!registry.hasMappingForPattern(staticPathPattern)) &#123;				customizeResourceHandlerRegistration(registry.addResourceHandler(staticPathPattern)						.addResourceLocations(getResourceLocations(this.resourceProperties.getStaticLocations()))					.setCachePeriod(getSeconds(cachePeriod)).setCacheControl(cacheControl));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<h4 id="欢迎页支持"><a href="#欢迎页支持" class="headerlink" title="欢迎页支持"></a>欢迎页支持</h4><ul>
+<li>静态资源路径下 index.html</li>
+</ul>
+<p><img src="/./../images/image-20261221120446535.png" alt="image-20261221120446535"></p>
+<ul>
+<li>controller  处理&#x2F;index</li>
+</ul>
+<p>对HandlerMapping  处理器映射，保存对应的Handler处理相应的请求</p>
+<p>欢迎页的处理</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">public WelcomePageHandlerMapping welcomePageHandlerMapping(ApplicationContext applicationContext,<br>FormattingConversionService mvcConversionService, ResourceUrlProvider mvcResourceUrlProvider) &#123;<br>WelcomePageHandlerMapping welcomePageHandlerMapping = new WelcomePageHandlerMapping(<br>new TemplateAvailabilityProviders(applicationContext), applicationContext, getWelcomePage(),<br>this.mvcProperties.getStaticPathPattern());<br>welcomePageHandlerMapping.setInterceptors(getInterceptors(mvcConversionService, mvcResourceUrlProvider));<br>welcomePageHandlerMapping.setCorsConfigurations(getCorsConfigurations());<br>return welcomePageHandlerMapping;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>我们跟进WelcomePageHandlerMapping</p>
+<p><img src="/./../images/image-20261221130137468.png" alt="image-20261221130137468"></p>
+<p>首先判断    <code>&quot;/**&quot;.equals(staticPathPattern)</code> 如果正确，则会从welcomePage获取路径；跳转到index.html</p>
+<h4 id="自定义Favicon"><a href="#自定义Favicon" class="headerlink" title="自定义Favicon"></a>自定义Favicon</h4><p>把favicon.ico文件放在静态目录中即可生效</p>
+<h3 id="请求参数处理"><a href="#请求参数处理" class="headerlink" title="请求参数处理"></a>请求参数处理</h3><h4 id="请求映射"><a href="#请求映射" class="headerlink" title="请求映射"></a>请求映射</h4><p>Rest映射</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.controller;<br><br>import org.springframework.web.bind.annotation.*;<br><br>@RestController<br>public class HelloController &#123;<br><br>@RequestMapping(value = &quot;/user&quot;,method = RequestMethod.GET)<br>public String getUser()&#123;<br>return &quot;GET-张三&quot;;<br>&#125;<br>@RequestMapping(value = &quot;/user&quot;,method = RequestMethod.POST)<br>public String saveUser()&#123;<br>return &quot;POST-张三&quot;;<br>&#125;<br>@RequestMapping(value = &quot;/user&quot;,method = RequestMethod.PUT)<br>public String putUser()&#123;<br>return &quot;PUT-张三&quot;;<br>&#125;<br>@RequestMapping(value = &quot;/user&quot;,method = RequestMethod.DELETE)<br>public String deleteUser()&#123;<br>return &quot;DELETE-张三&quot;;<br>&#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+
+
+<p>表单提交带上_method 字段，请求被HiddenHttpMethodFilter拦截</p>
+<p><img src="/./../images/image-20261221164114819.png" alt="image-20261221164114819"></p>
+<p>首先判断是否是POST请求；符合条件会获取_method的值，接着会用该方法重新生成一个HttpMethodRequestWrapper包装请求</p>
+<p>对于一些原生工具，支持客户端Postman直接进行put或者delete请求</p>
+<h4 id="请求映射原理"><a href="#请求映射原理" class="headerlink" title="请求映射原理"></a>请求映射原理</h4><p><img src="/./../images/3947d09636d056c2a66cb403216dd4e5.png" alt="img"></p>
+<p>SpringMVC功能分析都从 <code>org.springframework.web.servlet.DispatcherServlet</code> -&gt; <code>doDispatch()</code></p>
+<p>首先请求是ServletRequest类型 会进入service(ServletRequest req, ServletResponse res)；经过这个方法，请求被包装成HttpServletRequest 类型；会进入service(HttpServletRequest req, HttpServletResponse resp)</p>
+<p><img src="/./../images/image-20261221170910586.png" alt="image-20261221170910586"></p>
+<p>这里匹配对应得请求，调用对应得do方法；这里发现在FrameworkServlet上重写了doDelete。这里调用了processRequest，我们跟进；内部调用doService,即进入到DispatcherServlet；最后我们跟进doDispatch</p>
+<p><img src="/./../images/image-20261221171337125.png" alt="image-20261221171337125"></p>
+<p>checkMultipart 检查是否为文件上传请求</p>
+<p>接着我们跟进getHandle方法</p>
+<p><img src="/./../images/image-20261221182007189.png" alt="image-20261221182007189"></p>
+<p>HandlerMapping 处理器映射；利用for循环寻找可以处理该请求得处理器映射</p>
+<p>这里大体看看RequestMappingHandleMapping</p>
+<p><img src="/./../images/image-20261221183517243.png" alt="image-20261221183517243"></p>
+<p>这里再跟进getHandler；内部跟进getHandlerInternal</p>
+<p><img src="/./../images/image-20261221183137624.png" alt="image-20261221183137624"></p>
+<p>最终在AbstractHandlerMethodMapping#getHandlerInternal()存在具体实现代码</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@Override<br>protected HandlerMethod getHandlerInternal(HttpServletRequest request) throws Exception &#123;<br>	String lookupPath = getUrlPathHelper().getLookupPathForRequest(request);<br>	request.setAttribute(LOOKUP_PATH, lookupPath);<br>	this.mappingRegistry.acquireReadLock();<br>	try &#123;<br>		HandlerMethod handlerMethod = lookupHandlerMethod(lookupPath, request);<br>		return (handlerMethod != null ? handlerMethod.createWithResolvedBean() : null);<br>	&#125;<br>	finally &#123;<br>		this.mappingRegistry.releaseReadLock();<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>首先获取lookupPath，这里是&#x2F;user,猜测后续会获取请求方法等进一步寻找对应得Handler</p>
+<p>接着调用lookupHandlerMethod</p>
+<p><img src="/./../images/image-20261221183851347.png" alt="image-20261221183851347"></p>
+<p>这里根据路径判断有四个请求存在，与我们的HelloController一致；接着跟进addMatchingMappings，内部对这些映射依次比较；具体比较原理就是获取这个请求的方法</p>
+<p><img src="/./../images/image-20261221184727791.png" alt="image-20261221184727791"></p>
+<p>进而确认，如果有时候方法和路径都相同，就会进行如下调用</p>
+<p><img src="/./../images/image-20261221185123764.png" alt="image-20261221185123764"></p>
+<p>最终获取一个Handler</p>
+<h4 id="普通参数和参数注解"><a href="#普通参数和参数注解" class="headerlink" title="普通参数和参数注解"></a>普通参数和参数注解</h4><ul>
+<li>注解</li>
+</ul>
+<p>@PathVariable  获取路径变量</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@GetMapping(&quot;/car/&#123;id&#125;&quot;)<br>public Map&lt;String,Object&gt; getCar(@PathVariable(&quot;id&quot;) Integer id)&#123;<br>    Map&lt;String,Object&gt; map =new HashMap&lt;&gt;();<br>    map.put(&quot;id&quot;,id);<br>    return map;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>@RequestHeader  获取请求头</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@RequestHeader(&quot;User-Agent&quot;)<br></code></pre></td></tr></table></figure>
+
+
+
+<p>@RequstParam</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@GetMapping(&quot;/car/&#123;id&#125;&quot;)<br>public String Hello(@RequestParam(&quot;username&quot;) String name)&#123;<br>    return &quot;Hello user &quot;+ name;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>@CookieValue()  获取cookie信息</p>
+<p>在doDispatch处断点，前面我们知道先获取一个处理器</p>
+<p>这里获取处理器对应的适配器</p>
+<p><img src="/./../images/image-20261222185251515.png" alt="image-20261222185251515"></p>
+<p>然后调用ha.handle来处理，我们内部跟进mav &#x3D; invokeHandlerMethod(request, response, handlerMethod);</p>
+<p>argumentResolvers参数解析器，内部有26种；returnValueHandlers返回值处理器</p>
+<p><img src="/./../images/image-20261222190052155.png" alt="image-20261222190052155"></p>
+<p>invokeHandlerMethod将这些解析器和处理器放到ServletInvocableHandlerMethod类中。接下来调用</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">invocableMethod.invokeAndHandle(webRequest, mavContainer);<br></code></pre></td></tr></table></figure>
+
+<p>跟进invokeAndHandle</p>
+<p><img src="/./../images/image-20261222190907315.png" alt="image-20261222190907315"></p>
+<p>这里内部还有两次跟进，最终到</p>
+<p><img src="/./../images/image-20261222191059836.png" alt="image-20261222191059836"></p>
+<p>getMethodParameters() 首先这个获得参数相关声明</p>
+<p><img src="/./../images/image-20261222191306557.png" alt="image-20261222191306557"></p>
+<p>这里name对应的该参数的注解，以及参数类型等等</p>
+<p>接下来调用解析器来解析这个参数</p>
+<p>args[i] &#x3D; this.resolvers.resolveArgument(parameter, mavContainer, request, this.dataBinderFactory)</p>
+<p><img src="/./../images/image-20261222191752114.png" alt="image-20261222191752114"></p>
+<p>getNamedValueInfo(parameter) 获取参数详细信息</p>
+<p>后续解析参数值</p>
+<p><img src="/./../images/image-20261222191710809.png" alt="image-20261222191710809"></p>
+<p>String[] paramValues &#x3D; request.getParameterValues(name) 从请求中获取对应的参数值</p>
+<p>这些参数和值的对应在Parameters中的paramHashValues表内</p>
+<ul>
+<li>Servlet API</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@RequestMapping(&quot;/hello&quot;)<br>public String hello(HttpServletRequest request) &#123;<br>    request.setAttribute(&quot;msg&quot;, &quot;success&quot;);<br>    request.setAttribute(&quot;code&quot;, 200);<br>    return &quot;forward:/success&quot;;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li><p>复杂参数</p>
+</li>
+<li><p>自定义对象参数</p>
+</li>
+</ul>
+<h3 id="响应处理"><a href="#响应处理" class="headerlink" title="响应处理"></a>响应处理</h3><p>响应数据：JSON   XML  XLS</p>
+<ul>
+<li>JSON响应处理</li>
+</ul>
+<p>spring-boot-starter-web场景内部有相关Json的依赖 —》 jackson.jar</p>
+<p><img src="/./../images/image-20261222202100988.png" alt="image-20261222202100988"></p>
+<p>给前端自动返回json数据</p>
+<p>在doDispatch下个断点，看看原理；前面请求的部分已经分析过了，接下来进入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">mv = ha.handle(processedRequest, response, mappedHandler.getHandler());<br></code></pre></td></tr></table></figure>
+
+<p>还记得这里的返回值解析器，这里有15种</p>
+<p><img src="/./../images/image-20261222202719690.png" alt="image-20261222202719690"></p>
+<p>前面我们分析请求，跟进invokeForRequest</p>
+<p><img src="/./../images/image-20261222203430886.png" alt="image-20261222203430886"></p>
+<p>这里拿到返回值，那么后续是怎么将其作为json返回的呢；我们继续跟进this.returnValueHandlers.handleReturnValue</p>
+<p>内部会先选择一个处理器</p>
+<p><img src="/./../images/image-20261222204238961.png" alt="image-20261222204238961"></p>
+<p>最终命中 RequestResponseBodyMethodProcessor，内部通过存在@ResponseBody注解来判断</p>
+<p>接着跟进handleReturnValue进行处理</p>
+<p><img src="/./../images/image-20261222204547781.png" alt="image-20261222204547781"></p>
+<p>有一个转换器，跟进</p>
+<p>这里原生返回的类型是Class</p>
+<p>可接受的类型有八种</p>
+<p><img src="/./../images/image-20261222204857122.png" alt="image-20261222204857122"></p>
+<p>以上可接受类型可以看到是从请求中获取的，即内容协商</p>
+<p><img src="/./../images/image-20261223130433514.png" alt="image-20261223130433514"></p>
+<p>getProducibleMediaTypes内部获取转换器，同时返回服务器可响应的类型</p>
+<p><img src="/./../images/image-20261223123630681.png" alt="image-20261223123630681"></p>
+<p>双重for循环  匹配我们的响应类型</p>
+<p>isCompatibleWith方法匹配</p>
+<p>最后，循环匹配消息转换器  messageConverters，如何匹配？</p>
+<p>先会判断这个转换器是否可读这个类型，然后是否可写这个类型</p>
+<p><img src="/./../images/image-20261223132405796.png" alt="image-20261223132405796"></p>
+<p>这里命中MappingJackson2HttpMessageConverter</p>
+<p><img src="/./../images/image-20261223133656869.png" alt="image-20261223133656869"></p>
+<p>先获取序列化器，然后调用objectWriter.writeValue(generator, value);</p>
+<p><img src="/./../images/image-20261223133820197.png" alt="image-20261223133820197"></p>
+<p>内部开始进行对象转换为Json字符的序列化操作（这里的反序列化注意）</p>
+<h3 id="视图解析和模板引擎"><a href="#视图解析和模板引擎" class="headerlink" title="视图解析和模板引擎"></a>视图解析和模板引擎</h3><h4 id="Thymeleaf模板引擎"><a href="#Thymeleaf模板引擎" class="headerlink" title="Thymeleaf模板引擎"></a>Thymeleaf模板引擎</h4><p>引用依赖</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;<br>    &lt;artifactId&gt;spring-boot-starter-thymeleaf&lt;/artifactId&gt;<br>    &lt;version&gt;2.3.4.RELEASE&lt;/version&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>基础语法</p>
+<table>
+<thead>
+<tr>
+<th align="left">表达式名字</th>
+<th align="left">语法</th>
+<th align="left">用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">变量取值</td>
+<td align="left">${…}</td>
+<td align="left">获取请求域、session域、对象等值</td>
+</tr>
+<tr>
+<td align="left">选择变量</td>
+<td align="left">*{…}</td>
+<td align="left">获取上下文对象值</td>
+</tr>
+<tr>
+<td align="left">消息</td>
+<td align="left">#{…}</td>
+<td align="left">获取国际化等值</td>
+</tr>
+<tr>
+<td align="left">链接</td>
+<td align="left">@{…}</td>
+<td align="left">生成链接</td>
+</tr>
+<tr>
+<td align="left">片段表达式</td>
+<td align="left">~{…}</td>
+<td align="left">jsp:include 作用，引入公共页面片段</td>
+</tr>
+</tbody></table>
+<p>SpringBoot内部的thymeleafAutoConfiguration自动配置</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;!DOCTYPE html&gt;<br>&lt;html lang=&quot;en&quot; xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;<br>&lt;head&gt;<br>    &lt;meta charset=&quot;UTF-8&quot;&gt;<br>    &lt;title&gt;Title&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&lt;h1 th:text=&quot;$&#123;7*7&#125;&quot;&gt;<br>&lt;/h1&gt;<br><br>&lt;/body&gt;<br>&lt;/html&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>视图解析原理</p>
+<p>当返回值为return “redirect:&#x2F;main.html”; 前面讲到对应的返回值处理器处理这个返回值，这里命中ViewNameMethodReturnValueHandler</p>
+<p><img src="/./../images/image-20261223185026568.png" alt="image-20261223185026568"></p>
+<p>这里会将返回值放到 ModelAndViewContainer，接着判断是一个重定向</p>
+<p>跟进processDispatchResult，处理派发结果</p>
+<p><img src="/./../images/image-20261223190041887.png" alt="image-20261223190041887"></p>
+<p>有一个很明显的render函数，内部调用解析器</p>
+<p><img src="/./../images/image-20261223190403417.png" alt="image-20261223190403417"></p>
+<p>很明显我猜测是ThymeleafViewResolver来解析，但是这里命中第一个（其内部包含其余四个），我们跟进resolveViewName看看</p>
+<p><img src="/./../images/image-20261223191533342.png" alt="image-20261223191533342"></p>
+<p>这里面也有四个解析器</p>
+<p><img src="/./../images/image-20261223191623872.png" alt="image-20261223191623872"></p>
+<p>这里命中ThymeleafViewResolver，返回了&#x2F;main.html视图</p>
+<p>后续调用了render方法进行渲染，内部将该url作为新的请求发出。继而又进入doDispatch;与前面的操作类似</p>
+<p>这里返回值是main.html,即调用hymeleaf</p>
+<p><img src="/./../images/image-20261223192701113.png" alt="image-20261223192701113"></p>
+<p>进入到渲染的核心方法</p>
+<p>获取模板引擎viewTemplateEngine，最后viewTemplateEngine.process，利用模板引擎处理</p>
+<h3 id="拦截器"><a href="#拦截器" class="headerlink" title="拦截器"></a>拦截器</h3><p>HandlerInterceptor接口</p>
+<p>写一个拦截器实现HandlerInterceptor接口</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.interceptor;<br><br>import lombok.extern.slf4j.Slf4j;<br>import org.springframework.lang.Nullable;<br>import org.springframework.web.servlet.HandlerInterceptor;<br>import org.springframework.web.servlet.ModelAndView;<br><br>import javax.servlet.http.HttpServletRequest;<br>import javax.servlet.http.HttpServletResponse;<br>import javax.servlet.http.HttpSession;<br><br><br>/**<br> * 作登陆检查<br> */<br>@Slf4j<br>public class LoginInterceptor implements HandlerInterceptor &#123;<br>    @Override<br>    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception &#123;<br>        String pathUrl = request.getRequestURI();<br>        log.info(&quot;拦截的路径： &quot;+ pathUrl);<br><br><br>        HttpSession session = request.getSession();<br>        Object loginUser = session.getAttribute(&quot;loginUser&quot;);<br>        if(loginUser!= null)&#123;<br>            return true;<br>        &#125;<br>        session.setAttribute(&quot;msg&quot;,&quot;请登录&quot;);<br>        response.sendRedirect(&quot;/&quot;);<br>        return false;<br><br>    &#125;<br><br>    @Override<br>    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable ModelAndView modelAndView) throws Exception &#123;<br>        HandlerInterceptor.super.postHandle(request, response, handler, modelAndView);<br>    &#125;<br><br>    @Override<br>    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable Exception ex) throws Exception &#123;<br>        HandlerInterceptor.super.afterCompletion(request, response, handler, ex);<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+
+
+<p>再编写一个配置·文件将拦截器注册到容器中</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.config;<br><br>import com.q1ng.interceptor.LoginInterceptor;<br>import org.springframework.context.annotation.Configuration;<br>import org.springframework.web.servlet.config.annotation.InterceptorRegistry;<br>import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;<br><br>@Configuration<br>public class AdminWebConfig implements WebMvcConfigurer &#123;<br>    @Override<br>    public void addInterceptors(InterceptorRegistry registry) &#123;<br>        registry.addInterceptor(new LoginInterceptor()).addPathPatterns((&quot;/**&quot;)).excludePathPatterns(&quot;/&quot;,&quot;/login&quot;,&quot;/static/**&quot;);<br>        WebMvcConfigurer.super.addInterceptors(registry);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>跟进doDispatch</p>
+<p><img src="/./../images/image-20261225120713391.png" alt="image-20261225120713391"></p>
+<p>发现HandlerExecutionChain  包含对应的拦截器链；同理，接下来寻找适配器，最后调用适配器</p>
+<p>不过这里不同于之前的是这个判断语句</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">if (!mappedHandler.applyPreHandle(processedRequest, response))<br></code></pre></td></tr></table></figure>
+
+<p>这里是调用拦截器的preHandle方法，这里我们没有登录，即返回false</p>
+<p>我们登录后再调试，现在跟进mv &#x3D; ha.handle(processedRequest, response, mappedHandler.getHandler());  与之前类似</p>
+<p>执行完后调用mappedHandler.applyPostHandle(processedRequest, response, mv)；内部执行拦截器的PostHandle方法</p>
+<p><img src="/./../images/523693b1b5195c6dce9ba91fe1dd8f6c.png" alt="img"></p>
+<h3 id="文件上传"><a href="#文件上传" class="headerlink" title="文件上传"></a>文件上传</h3><p>表单提交</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;html lang=&quot;en&quot; xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;<br>&lt;form<br><br>        role=&quot;form&quot; th:action=&quot;@&#123;/upload&#125;&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;<br>    &lt;div class=&quot;form-group&quot;&gt;<br>        &lt;label for=&quot;exampleInputEmail1&quot;&gt;email&lt;/label&gt;<br>        &lt;input type=&quot;email&quot; name=&quot;email&quot; class=&quot;form-control&quot; id=&quot;exampleInputEmail1&quot; placeholder=&quot;Enter email&quot;&gt;<br>    &lt;/div&gt;<br><br>    &lt;div class=&quot;form-group&quot;&gt;<br>        &lt;label for=&quot;exampleInputPassword1&quot;&gt;name&lt;/label&gt;<br>        &lt;input type=&quot;text&quot; name=&quot;username&quot; class=&quot;form-control&quot; id=&quot;exampleInputPassword1&quot; placeholder=&quot;Password&quot;&gt;<br>    &lt;/div&gt;<br><br>    &lt;div class=&quot;form-group&quot;&gt;<br>        &lt;label for=&quot;exampleInputFile&quot;&gt;image&lt;/label&gt;<br>        &lt;input type=&quot;file&quot; name=&quot;headerImg&quot; id=&quot;exampleInputFile&quot;&gt;<br>    &lt;/div&gt;<br><br>    &lt;div class=&quot;form-group&quot;&gt;<br>        &lt;label for=&quot;exampleInputFile&quot;&gt;photo&lt;/label&gt;<br>        &lt;input type=&quot;file&quot; name=&quot;photos&quot; multiple&gt;<br>    &lt;/div&gt;<br><br>    &lt;div class=&quot;checkbox&quot;&gt;<br>        &lt;label&gt;<br>            &lt;input type=&quot;checkbox&quot;&gt; Check me out<br>        &lt;/label&gt;<br>    &lt;/div&gt;<br>    &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;submit&lt;/button&gt;<br>&lt;/form&gt;<br><br></code></pre></td></tr></table></figure>
+
+
+
+
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.controller;<br><br>import lombok.extern.slf4j.Slf4j;<br>import org.springframework.stereotype.Controller;<br>import org.springframework.web.bind.annotation.GetMapping;<br>import org.springframework.web.bind.annotation.PostMapping;<br>import org.springframework.web.bind.annotation.RequestParam;<br>import org.springframework.web.bind.annotation.RequestPart;<br>import org.springframework.web.multipart.MultipartFile;<br><br>import java.io.File;<br>import java.io.IOException;<br><br>@Slf4j<br>@Controller<br>public class FormTestController &#123;<br><br>    @GetMapping(&quot;/form_layouts&quot;)<br>    public String form_layouts()&#123;<br>        return &quot;form_layouts&quot;;<br>    &#125;<br><br>    @PostMapping(&quot;/upload&quot;)<br>    public String upload(@RequestParam(&quot;email&quot;) String email,<br>                         @RequestParam(&quot;username&quot;) String username,<br>                         @RequestPart(&quot;headerImg&quot;) MultipartFile headerImg,<br>                         @RequestPart(&quot;photos&quot;) MultipartFile[] photos) throws IOException &#123;<br><br>        log.info(&quot;上传的信息：email=&#123;&#125;，username=&#123;&#125;，headerImg=&#123;&#125;，photos=&#123;&#125;&quot;,<br>                email,username,headerImg.getSize(),photos.length);<br><br>        File dir = new File(&quot;F:\\cache\\&quot;);<br>        if (!dir.exists()) &#123;<br>            dir.mkdirs();<br>        &#125;<br><br>        if(!headerImg.isEmpty())&#123;<br>            //保存到文件服务器，OSS服务器<br>            String originalFilename = headerImg.getOriginalFilename();<br>            headerImg.transferTo(new File(dir, originalFilename));<br>        &#125;<br><br>        if(photos.length &gt; 0)&#123;<br>            for (MultipartFile photo : photos) &#123;<br>                if(!photo.isEmpty())&#123;<br>                    String originalFilename = photo.getOriginalFilename();<br>                    photo.transferTo(new File(dir, originalFilename));<br>                &#125;<br>            &#125;<br>        &#125;<br><br><br>        return &quot;main&quot;;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>跟进doDispatcher</p>
+<p>前文判断是否是文件上传内容，判断依据很简单 即<code>StringUtils.startsWithIgnoreCase(request.getContentType(), &quot;multipart/&quot;)</code></p>
+<p><img src="/./../images/image-20261225180623475.png" alt="image-20261225180623475"></p>
+<p>跟进checkMultipart，内部会调用文件上传解析器来处理这个请求</p>
+<p><img src="/./../images/image-20261225180827612.png" alt="image-20261225180827612"></p>
+<p>此时我们的请求被封装成StandardMultipartHttpServletRequest</p>
+<p><img src="/./../images/image-20261225181521911.png" alt="image-20261225181521911"></p>
+<p>跟进RequestPartMethodArgumentResolver</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">Object mpArg = MultipartResolutionDelegate.resolveMultipartArgument(name, parameter, servletRequest)<br></code></pre></td></tr></table></figure>
+
+<p><img src="/./../images/image-20261225183243450.png" alt="image-20261225183243450"></p>
+<p>底层将request封装为一个map,按照需要取出键–》值。这里是headerImg</p>
+<h3 id="异常处理"><a href="#异常处理" class="headerlink" title="异常处理"></a>异常处理</h3><p>&#x2F;error映射用于处理异常，可以自定义异常页面</p>
+<p><img src="/./../images/image-20261225184303303.png" alt="image-20261225184303303"></p>
+<h3 id="Web原生组件注入"><a href="#Web原生组件注入" class="headerlink" title="Web原生组件注入"></a>Web原生组件注入</h3><ul>
+<li>使用Servlet API</li>
+</ul>
+<p>@ServletComponentScan(basePackages &#x3D; “com.q1ng”)  指定原生Servlet位置</p>
+<p>@WebServlet(urlPatterns&#x3D;”&#x2F;my”)  指定原生Servlet映射（@WebFilter&#x2F;@WebListern）</p>
+<ul>
+<li>使用RegistrationBean</li>
+</ul>
+<p>ServletRegistrationBean, FilterRegistrationBean, and ServletlistenerRegistrationBean</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.servlet;<br><br>import org.springframework.boot.web.servlet.ServletRegistrationBean;<br>import org.springframework.context.annotation.Bean;<br>import org.springframework.context.annotation.Configuration;<br><br>@Configuration<br>public class myRegistConfig &#123;<br>    @Bean<br>    public ServletRegistrationBean myServlet()&#123;<br>        myServlet myServlet1 = new myServlet();<br>        return new ServletRegistrationBean(myServlet1,&quot;/my&quot;);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<h3 id="数据访问"><a href="#数据访问" class="headerlink" title="数据访问"></a>数据访问</h3><p>数据库开发场景</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>     &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;<br>     &lt;artifactId&gt;spring-boot-starter-jdbc&lt;/artifactId&gt;<br>     &lt;version&gt;2.3.4.RELEASE&lt;/version&gt;<br> &lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>我们底层导入mysql</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;mysql&lt;/groupId&gt;<br>    &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li>数据源自动配置</li>
+</ul>
+<p>1、自动配置的类<br>DataSourceAutoConfiguration:   数据源的自动配置<br>DataSourceTransactionManagerAutoConfiguration: 事务管理器的自动配置<br>JdbcTemplateAutoConfiguration:  </p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">spring:<br>  datasource:<br>    url: jdbc:mysql://127.0.0.1:3306/ems_db?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;serverTimezone=Asia/Shanghai<br>    username: root<br>    password: 123456<br></code></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li>使用Druid数据源</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://github.com/alibaba/druid">https://github.com/alibaba/druid</a></p>
+<p>导入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;com.alibaba&lt;/groupId&gt;<br>    &lt;artifactId&gt;druid&lt;/artifactId&gt;<br>    &lt;version&gt;1.1.17&lt;/version&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+<p>编辑配置类</p>
+<p>Druid的监控页面</p>
+<p>Druid内置提供了一个<code>StatViewServlet</code>用于展示Druid的统计信息</p>
+<p>需要开启</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">//加入监控功能<br>druidDataSource.setFilters(&quot;stat&quot;);<br></code></pre></td></tr></table></figure>
+
+
+
+<p><img src="/./../images/image-20261228181810274.png" alt="image-20261228181810274"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.config;<br><br>import com.alibaba.druid.pool.DruidDataSource;<br>import com.alibaba.druid.support.http.StatViewServlet;<br>import com.alibaba.druid.support.http.WebStatFilter;<br>import org.springframework.boot.context.properties.ConfigurationProperties;<br>import org.springframework.boot.web.servlet.FilterRegistrationBean;<br>import org.springframework.boot.web.servlet.ServletRegistrationBean;<br>import org.springframework.context.annotation.Bean;<br>import org.springframework.context.annotation.Configuration;<br><br>import javax.sql.DataSource;<br>import java.sql.Array;<br>import java.sql.SQLException;<br>import java.util.Arrays;<br><br>@Configuration<br>public class MyDataSourceConfig &#123;<br>    @ConfigurationProperties(&quot;spring.datasource&quot;)   //用于和配置中的信息绑定,无需注释的代码<br>    @Bean<br>    public DataSource dataSource() throws SQLException &#123;<br>        DruidDataSource druidDataSource = new DruidDataSource();<br>//        druidDataSource.setPassword();<br>//        druidDataSource.setUsername();<br>//        druidDataSource.setUrl();<br>        //加入监控功能<br>//        druidDataSource.setFilters(&quot;stat&quot;);<br>        //加入监控和防火墙功能功能<br>        druidDataSource.setFilters(&quot;stat,wall&quot;);<br>        return druidDataSource;<br><br><br>    &#125;<br><br>    /**<br>     * 配置druid的监控页功能<br>     * @return<br>     */<br>    @Bean<br>    public ServletRegistrationBean statViewServlet()&#123;<br>        StatViewServlet statViewServlet=new StatViewServlet();<br>        ServletRegistrationBean &lt;StatViewServlet&gt; registrationBean = new ServletRegistrationBean(statViewServlet,&quot;/druid/*&quot;);<br>        //监控页账号密码：<br>        registrationBean.addInitParameter(&quot;loginUsername&quot;,&quot;admin&quot;);<br>        registrationBean.addInitParameter(&quot;loginPassword&quot;,&quot;123456&quot;);<br>        return registrationBean ;<br><br>    &#125;<br><br>    /**<br>     * WebStatFilter 用于采集web-jdbc关联的数据<br>     *<br>     */<br>    @Bean<br>    public FilterRegistrationBean webStatFilter()&#123;<br>        WebStatFilter webStatFilter = new WebStatFilter();<br>        FilterRegistrationBean&lt;WebStatFilter&gt; webStatFilterFilterRegistrationBean = new FilterRegistrationBean&lt;&gt;(webStatFilter);<br>        webStatFilterFilterRegistrationBean.setUrlPatterns(Arrays.asList(&quot;/*&quot;));<br>        webStatFilterFilterRegistrationBean.addInitParameter(&quot;exclusions&quot;,&quot;*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*&quot;);<br>        return webStatFilterFilterRegistrationBean;<br><br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li>MyBatis</li>
+</ul>
+<p>引入依赖</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;<br>    &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;<br>    &lt;version&gt;2.1.4&lt;/version&gt;<br>&lt;/dependency&gt;<br><br></code></pre></td></tr></table></figure>
+
+<p>①指定配置文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">spring:<br>  datasource:<br>    url: jdbc:mysql://127.0.0.1:3306/ems_db?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;serverTimezone=Asia/Shanghai<br>    username: root<br>    password: 123456<br><br>mybatis:<br>  config-location: classpath:mybatis/mybatis-config.xml  #全局配置文件位置<br>  mapper-locations: classpath:mybatis/mapper/*.xml  #sql映射文件位置<br></code></pre></td></tr></table></figure>
+
+<p>全局配置文件  mybatis-config.xml ；（springboot可全局配置）</p>
+<p>sql映射文件   每个 Mapper 对应一个sql映射文件</p>
+<p>②使用</p>
+<p>声明Mapper接口  – 》 绑定对应的映射文件 –》编写业务代码</p>
+<ul>
+<li>Mybatis-Plus操作数据库</li>
+</ul>
+<p>引入依赖</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;com.baomidou&lt;/groupId&gt;<br>    &lt;artifactId&gt;mybatis-plus-boot-starter&lt;/artifactId&gt;<br>    &lt;version&gt;3.4.1&lt;/version&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+<p>①MybatisPlusAutoConfiguration配置类，MybatisPlusProperties配置项绑定。</p>
+<p>②SqlSessionFactory自动配置好，底层是容器中默认的数据源。</p>
+<p>③mapperLocations自动配置好的，有默认值classpath*:&#x2F;mapper&#x2F;**&#x2F;*.xml，这表示任意包的类路径下的所有mapper文件夹下任意路径下的所有xml都是sql映射文件。 建议以后sql映射文件放在 mapper下。</p>
+<p>④容器中也自动配置好了SqlSessionTemplate。</p>
+<p>⑤@Mapper 标注的接口也会被自动扫描，建议直接    @MapperScan(“com.lun.boot.mapper”)批量扫描。</p>
+<p>⑥MyBatisPlus优点之一：只需要我们的Mapper继承MyBatisPlus的    BaseMapper 就可以拥有CRUD能力，减轻开发工作。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.mapper;<br><br>import com.baomidou.mybatisplus.core.mapper.BaseMapper;<br>import com.q1ng.bean.UserInfo;<br>import org.apache.ibatis.annotations.Mapper;<br><br>@Mapper<br>public interface UserMapper extends BaseMapper&lt;UserInfo&gt; &#123;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>⑦我们的Service继承 MyBatisPlus的IService ，也拥有CRUD能力，减轻开发工作</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.service;<br><br>import com.baomidou.mybatisplus.extension.service.IService;<br>import com.q1ng.bean.UserInfo;<br><br>/**<br> * 继承 IService 后，接口直接拥有 page / removeById / save 等 MyBatis-Plus 通用方法，<br> * 具体实现在 impl/UserServiceImpl（继承 ServiceImpl）<br> */<br>public interface UserService extends IService&lt;UserInfo&gt; &#123;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>⑧我们的ServiceImpl可以继承ServiceImpl，ServiceImpl 帮我们实现了 IService 的通用 CRUD，UserService 只暴露接口</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">package com.q1ng.service.impl;<br><br>import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;<br>import com.q1ng.bean.UserInfo;<br>import com.q1ng.mapper.UserMapper;<br>import com.q1ng.service.UserService;<br>import org.springframework.stereotype.Service;<br><br>/**<br> * <br> * controller 依赖 UserService 接口，不依赖具体实现。<br> */<br>@Service<br>public class UserServiceImpl extends ServiceImpl&lt;UserMapper, UserInfo&gt; implements UserService &#123;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>CRUD功能</li>
+</ul>
+<p>①数据分页</p>
+<p>分页插件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@Configuration<br>public class MyBatisConfig &#123;<br><br>    /**<br>     * MybatisPlusInterceptor<br>     * @return<br>     */<br>    @Bean<br>    public MybatisPlusInterceptor paginationInterceptor() &#123;<br>        MybatisPlusInterceptor mybatisPlusInterceptor = new MybatisPlusInterceptor();<br>        // 设置请求的页面大于最大页后操作， true调回到首页，false 继续请求  默认false<br>        // paginationInterceptor.setOverflow(false);<br>        // 设置最大单页限制数量，默认 500 条，-1 不受限制<br>        // paginationInterceptor.setLimit(500);<br>        // 开启 count 的 join 优化,只针对部分 left join<br><br>        //这是分页拦截器<br>        PaginationInnerInterceptor paginationInnerInterceptor = new PaginationInnerInterceptor();<br>        paginationInnerInterceptor.setOverflow(true);<br>        paginationInnerInterceptor.setMaxLimit(500L);<br>        mybatisPlusInterceptor.addInnerInterceptor(paginationInnerInterceptor);<br><br>        return mybatisPlusInterceptor;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="指标监控-SpringBoot-Actuator与Endpoint"><a href="#指标监控-SpringBoot-Actuator与Endpoint" class="headerlink" title="指标监控-SpringBoot Actuator与Endpoint"></a>指标监控-SpringBoot Actuator与Endpoint</h3><p>引入依赖</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">&lt;dependency&gt;<br>    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;<br>    &lt;artifactId&gt;spring-boot-starter-actuator&lt;/artifactId&gt;<br>&lt;/dependency&gt;<br></code></pre></td></tr></table></figure>
+
+
+
+<p>配置信息</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">management:<br>  endpoints:<br>    enabled-by-default: true #暴露所有端点信息<br>    web:<br>      exposure:<br>        include: &#x27;*&#x27;  #以web方式暴露<br>  <br></code></pre></td></tr></table></figure>
+
+
+
+<p><img src="/./../images/image-20261229125005146.png" alt="image-20261229125005146"></p>
+<h2 id="SpringBoot原理"><a href="#SpringBoot原理" class="headerlink" title="SpringBoot原理"></a>SpringBoot原理</h2><p>包括Sprinbg原理，SpringMVC原理，自动配置原理，SpringBoot原理</p>
+<h3 id="SpringBoot启动过程"><a href="#SpringBoot启动过程" class="headerlink" title="SpringBoot启动过程"></a>SpringBoot启动过程</h3><p>从主程序类开始</p>
+<p><img src="/./../images/image-20261229132322656.png" alt="image-20261229132322656"></p>
+<p>跟进run方法</p>
+<p>先创建一个SpringApplication，然后再调用run方法；这里的 primarySources内部有一个类加载器；</p>
+<p>跟进创建过程</p>
+<p><img src="/./../images/image-20261229133638435.png" alt="image-20261229133638435"></p>
+<p>这里保存primarySources信息，初始化一些信息；比如webApplicationType 等</p>
+<p>接下来跟进run</p>
+<p><img src="/./../images/image-20261229134557063.png" alt="image-20261229134557063"></p>
+<p>这里创建一个stopWatch监听器并启动，记录了启动时间和任务名；这里的ConfigurableApplicationContext上下文目前为null;后面调用configureHeadlessProperty()，来开启一个headless模式；接下来获取所有RunListeners监听器</p>
+<p><img src="/./../images/image-20261229135222066.png" alt="image-20261229135222066"></p>
+<p>内部通过getSpringFactoriesInstances，即在spring.factories找org.springframework.boot.SpringApplication</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">private &lt;T&gt; Collection&lt;T&gt; getSpringFactoriesInstances(Class&lt;T&gt; type, Class&lt;?&gt;[] parameterTypes, Object... args) &#123;<br>ClassLoader classLoader = getClassLoader();<br>// Use names and ensure unique to protect against duplicates<br>Set&lt;String&gt; names = new LinkedHashSet&lt;&gt;(SpringFactoriesLoader.loadFactoryNames(type, classLoader));<br>List&lt;T&gt; instances = createSpringFactoriesInstances(type, parameterTypes, classLoader, args, names);<br>AnnotationAwareOrderComparator.sort(instances);<br>return instances;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>createSpringFactoriesInstances内部也很简单，通过ClassUtils类进行反射来获取对应的实例</p>
+<p><img src="/./../images/image-20261229135845011.png" alt="image-20261229135845011"></p>
+<p>接下来遍历开启监听器，并记录时间</p>
+<p>ApplicationArguments applicationArguments &#x3D; new DefaultApplicationArguments(args);</p>
+<p>这里的参数是命令行传入的，每个命令对应不同的行为，这里为空；接着prepareEnvironment，我们跟进</p>
+<p><img src="/./../images/image-20261229140620042.png" alt="image-20261229140620042"></p>
+<p>这里的getOrCreateEnvironment内部返回一个环境；根据前文返回的类型，这里返回了StandardServletEnvironment。这里的环境很亲切，就是我们之前跟tomcat遇到的StandardServlet</p>
+<p>接下来监听器调用environmentPrepared，通知所有的监听器当前环境完成</p>
+<p>接着创建了一个自定义的环境；</p>
+<p>createApplicationContext() 创建上下文（IOC容器），我们跟进</p>
+<p><img src="/./../images/image-20261229141851482.png" alt="image-20261229141851482"></p>
+<p>返回AnnotationConfigServletwebServerApplicationContext</p>
+<p>接下来跟进prepareContext，看看如何初始化；</p>
+<p>首先setEnvironment   …… 后面有点乱，后续来补充</p>
+<h1 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h1><p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV19K4y1L7MT/">https://www.bilibili.com/video/BV19K4y1L7MT/</a></p>
+
   </div>
 </article>
 
@@ -202,21 +803,21 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8"><span class="toc-number">2.</span> <span class="toc-text">基础入门</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#SpringBoot%E7%89%B9%E7%82%B9"><span class="toc-number">2.1.</span> <span class="toc-text">SpringBoot特点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%B9%E5%99%A8%E5%8A%9F%E8%83%BD"><span class="toc-number">2.2.</span> <span class="toc-text">容器功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E6%B7%BB%E5%8A%A0"><span class="toc-number">2.2.1.</span> <span class="toc-text">组件添加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%AF%BC%E5%85%A5"><span class="toc-number">2.2.2.</span> <span class="toc-text">配置导入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E7%BB%91%E5%AE%9A"><span class="toc-number">2.2.3.</span> <span class="toc-text">配置绑定</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8E%9F%E7%90%86"><span class="toc-number">2.3.</span> <span class="toc-text">自动配置原理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%80%E5%8F%91%E6%80%9D%E8%B7%AF"><span class="toc-number">2.4.</span> <span class="toc-text">开发思路</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Lombok"><span class="toc-number">2.4.1.</span> <span class="toc-text">Lombok</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#dev-tools"><span class="toc-number">2.4.2.</span> <span class="toc-text">dev-tools</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Spring-Initailizr"><span class="toc-number">2.4.3.</span> <span class="toc-text">Spring Initailizr</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="toc-number">3.</span> <span class="toc-text">核心功能</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-number">3.1.</span> <span class="toc-text">配置文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Web%E5%BC%80%E5%8F%91"><span class="toc-number">3.2.</span> <span class="toc-text">Web开发</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringMVC"><span class="toc-number">3.2.1.</span> <span class="toc-text">SpringMVC</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%80%E5%8D%95%E5%8A%9F%E8%83%BD%E5%88%86%E6%9E%90"><span class="toc-number">3.2.2.</span> <span class="toc-text">简单功能分析</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90"><span class="toc-number">3.2.2.1.</span> <span class="toc-text">静态资源</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%AC%A2%E8%BF%8E%E9%A1%B5%E6%94%AF%E6%8C%81"><span class="toc-number">3.2.2.2.</span> <span class="toc-text">欢迎页支持</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89Favicon"><span class="toc-number">3.2.2.3.</span> <span class="toc-text">自定义Favicon</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0%E5%A4%84%E7%90%86"><span class="toc-number">3.2.3.</span> <span class="toc-text">请求参数处理</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E6%98%A0%E5%B0%84"><span class="toc-number">3.2.3.1.</span> <span class="toc-text">请求映射</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%B7%E6%B1%82%E6%98%A0%E5%B0%84%E5%8E%9F%E7%90%86"><span class="toc-number">3.2.3.2.</span> <span class="toc-text">请求映射原理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%99%AE%E9%80%9A%E5%8F%82%E6%95%B0%E5%92%8C%E5%8F%82%E6%95%B0%E6%B3%A8%E8%A7%A3"><span class="toc-number">3.2.3.3.</span> <span class="toc-text">普通参数和参数注解</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%8D%E5%BA%94%E5%A4%84%E7%90%86"><span class="toc-number">3.2.4.</span> <span class="toc-text">响应处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%86%E5%9B%BE%E8%A7%A3%E6%9E%90%E5%92%8C%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E"><span class="toc-number">3.2.5.</span> <span class="toc-text">视图解析和模板引擎</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Thymeleaf%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E"><span class="toc-number">3.2.5.1.</span> <span class="toc-text">Thymeleaf模板引擎</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8B%A6%E6%88%AA%E5%99%A8"><span class="toc-number">3.2.6.</span> <span class="toc-text">拦截器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">3.2.7.</span> <span class="toc-text">文件上传</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86"><span class="toc-number">3.2.8.</span> <span class="toc-text">异常处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Web%E5%8E%9F%E7%94%9F%E7%BB%84%E4%BB%B6%E6%B3%A8%E5%85%A5"><span class="toc-number">3.2.9.</span> <span class="toc-text">Web原生组件注入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E8%AE%BF%E9%97%AE"><span class="toc-number">3.2.10.</span> <span class="toc-text">数据访问</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%87%E6%A0%87%E7%9B%91%E6%8E%A7-SpringBoot-Actuator%E4%B8%8EEndpoint"><span class="toc-number">3.2.11.</span> <span class="toc-text">指标监控-SpringBoot Actuator与Endpoint</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SpringBoot%E5%8E%9F%E7%90%86"><span class="toc-number">3.3.</span> <span class="toc-text">SpringBoot原理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringBoot%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B"><span class="toc-number">3.3.1.</span> <span class="toc-text">SpringBoot启动过程</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">4.</span> <span class="toc-text">参考</span></a></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/12/19/blog67/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/12/19/blog67/&text=blog67"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/12/19/blog67/&is_video=false&description=blog67"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=blog67&body=Check out this article: https://q1ng-li.github.io/2026/12/19/blog67/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=blog67"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/12/19/blog67/&name=blog67&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/12/19/blog67/&text=Springboot2"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/12/19/blog67/&is_video=false&description=Springboot2"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Springboot2&body=Check out this article: https://q1ng-li.github.io/2026/12/19/blog67/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/12/19/blog67/&title=Springboot2"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/12/19/blog67/&name=Springboot2&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
