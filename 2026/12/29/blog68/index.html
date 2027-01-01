@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang=ch>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="序前几天头脑一热，发现现在的市场上都是在齐刷刷的弄一些攻击向的Agent,我发现防御端的Agent确很少人弄，这里我便打算开发一个专门针对于Java方向的Agent,目前用来实现其中一个小小的功能，就是用来自主训练模型来识别一些tomcat内存马特征并实时清除，后续会联动一些其他的安全产品，让AI赋能 Agent开发RAGRAG(Retrieval-Augmented Generation)即检索">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Java安全 Agent">
+<meta property="og:url" content="https://q1ng-li.github.io/2026/12/29/blog68/index.html">
+<meta property="og:site_name" content="q1ng">
+<meta property="og:description" content="序前几天头脑一热，发现现在的市场上都是在齐刷刷的弄一些攻击向的Agent,我发现防御端的Agent确很少人弄，这里我便打算开发一个专门针对于Java方向的Agent,目前用来实现其中一个小小的功能，就是用来自主训练模型来识别一些tomcat内存马特征并实时清除，后续会联动一些其他的安全产品，让AI赋能 Agent开发RAGRAG(Retrieval-Augmented Generation)即检索">
+<meta property="og:locale" content="ch_CN">
+<meta property="og:image" content="https://q1ng-li.github.io/images/image-20261230143616265.png">
+<meta property="og:image" content="https://q1ng-li.github.io/images/536b7d75-c1a2-4b0e-a28f-92e029fa7578.webp">
+<meta property="article:published_time" content="2026-12-29T10:57:13.000Z">
+<meta property="article:modified_time" content="2026-12-30T12:40:00.051Z">
+<meta property="article:author" content="q1ng">
+<meta property="article:tag" content="Agent开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://q1ng-li.github.io/images/image-20261230143616265.png">
+    
+    
+        
+          
+              <link rel="shortcut icon" href="/images/1.jpg">
+          
+        
+        
+          
+            <link rel="icon" type="image/png" href="/images/1.jpg" sizes="192x192">
+          
+        
+        
+          
+            <link rel="apple-touch-icon" sizes="180x180" href="/images/1.jpg">
+          
+        
+    
+    <!-- title -->
+    <title>Java安全 Agent</title>
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+
+    
+<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+
+    
+<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- rss -->
+    
+    
+    <!-- jquery -->
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+    <div class="banner">
+<div id="blogtitel" class="blogtitel">q1ng</div>
+<ul id="wrapper" class="wrapper">
+  <div class="sun">
+    <div class="star"></div>
+  </div>
+  <div class="mercury">
+    <div class="planet">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="venus">
+    <div class="planet">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="earth">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+  <div class="mars">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+  <div class="jupiter">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+</ul>
+</div>
+
+    <div class="background">
+      
+        <div id="header-post">
+  <a id="menu-icon" href="#"><i class="fa fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#"><i class="fa fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+         
+          <li><a href="/home/">Home</a></li>
+         
+          <li><a href="/about/">About</a></li>
+         
+          <li><a href="/tags">Tags</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="http://github.com/tzvetkov75">Projects</a></li>
+        
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        <li><a class="icon" href="/2026/12/31/blog69/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
+        
+        
+        <li><a class="icon" href="/2026/12/19/blog67/"><i class="fa fa-chevron-right" aria-hidden="true" onmouseover='$("#i-next").toggle();' onmouseout='$("#i-next").toggle();'></i></a></li>
+        
+        <li><a class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa fa-chevron-up" aria-hidden="true" onmouseover='$("#i-top").toggle();' onmouseout='$("#i-top").toggle();'></i></a></li>
+        <li><a class="icon" href="#"><i class="fa fa-share-alt" aria-hidden="true" onmouseover='$("#i-share").toggle();' onmouseout='$("#i-share").toggle();' onclick='$("#share").toggle();return false;'></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">Previous post</span>
+      <span id="i-next" class="info" style="display:none;">Next post</span>
+      <span id="i-top" class="info" style="display:none;">Back to top</span>
+      <span id="i-share" class="info" style="display:none;">Share post</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/12/29/blog68/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/12/29/blog68/&text=Java安全 Agent"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/12/29/blog68/&is_video=false&description=Java安全 Agent"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Java安全 Agent&body=Check out this article: https://q1ng-li.github.io/2026/12/29/blog68/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/12/29/blog68/&name=Java安全 Agent&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    <div id="toc">
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Agent%E5%BC%80%E5%8F%91"><span class="toc-number">2.</span> <span class="toc-text">Agent开发</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#RAG"><span class="toc-number">2.1.</span> <span class="toc-text">RAG</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#LangChain"><span class="toc-number">2.2.</span> <span class="toc-text">LangChain</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8"><span class="toc-number">2.2.1.</span> <span class="toc-text">文档加载器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%91%E9%87%8F%E5%AD%98%E5%82%A8"><span class="toc-number">2.2.2.</span> <span class="toc-text">向量存储</span></a></li></ol></li></ol></li></ol>
+    </div>
+  </span>
+</div>
+
+      
+      <div class="content index width mx-auto px2 my4">
+          
+          <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle" itemprop="name headline">
+        Java安全 Agent
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span itemprop="name">q1ng</span>
+      </span>
+      
+    <div class="postdate">
+        <time datetime="2026-12-29T10:57:13.000Z" itemprop="datePublished">2026-12-29</time>
+    </div>
+
+
+      
+    <div class="article-tag">
+        <i class="fa fa-tag"></i>
+        <a class="tag-link-link" href="/tags/Agent%E5%BC%80%E5%8F%91/" rel="tag">Agent开发</a>
+    </div>
+
+
+    </div>
+  </header>
+  
+
+  <div class="content" itemprop="articleBody">
+    <h1 id="序"><a href="#序" class="headerlink" title="序"></a>序</h1><p>前几天头脑一热，发现现在的市场上都是在齐刷刷的弄一些攻击向的Agent,我发现防御端的Agent确很少人弄，这里我便打算开发一个专门针对于Java方向的Agent,目前用来实现其中一个小小的功能，就是用来自主训练模型来识别一些tomcat内存马特征并实时清除，后续会联动一些其他的安全产品，让AI赋能</p>
+<h1 id="Agent开发"><a href="#Agent开发" class="headerlink" title="Agent开发"></a>Agent开发</h1><h2 id="RAG"><a href="#RAG" class="headerlink" title="RAG"></a>RAG</h2><p>RAG(Retrieval-Augmented Generation)即检索增强生成，为大模型提供了从特定数据源检索到的信息，以此来修正和补充生成的答案<br>可以总结为一个公式:RAG&#x3D;检索技术+LLM 提示</p>
+<p><img src="/./../images/image-20261230143616265.png" alt="image-20261230143616265"></p>
+<h2 id="LangChain"><a href="#LangChain" class="headerlink" title="LangChain"></a>LangChain</h2><p><img src="/./../images/536b7d75-c1a2-4b0e-a28f-92e029fa7578.webp" alt="img"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">from langchain_openai import ChatOpenAI<br><br># 建议将 API Key 放在环境变量中，或者直接在此处赋值（生产环境请勿硬编码）<br># os.environ[&quot;DEEPSEEK_API_KEY&quot;] = &quot;sk-你的DeepSeek密钥&quot;<br><br># 初始化模型<br>llm = ChatOpenAI(<br>    model=&quot;DeepSeek-V4.1-Flash-1214&quot;,             # DeepSeek V4 模型名称<br>    openai_api_key=&quot;xxxxx&quot;,        # 填入你的 DeepSeek API Key<br>    openai_api_base=&quot;https://api.deepseek.com&quot;, # DeepSeek 的 API 地址<br>    temperature=0.7,<br>    max_tokens=1024<br>)<br><br># 测试一下<br>response = llm.invoke(&quot;你是谁&quot;)<br>print(response.content)<br></code></pre></td></tr></table></figure>
+
+
+
+
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">response = llm.stream(&quot;什么是五四运动&quot;) //流式输出<br>response = llm.invoke(&quot;什么是五四运动&quot;) //一次性返回结果<br></code></pre></td></tr></table></figure>
+
+
+
+<h3 id="文档加载器"><a href="#文档加载器" class="headerlink" title="文档加载器"></a>文档加载器</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">from langchain_community.document_loaders import CSVLoader<br><br>loader = CSVLoader(file_path=&quot;./data/stu.csv&quot;,encoding=&quot;utf-8&quot;)<br># data=loader.load()<br># print(data)<br><br>for document in loader.lazy_load():<br>    print(document)<br><br><br><br>#批量加载load()<br># documents=loader.load()<br>#<br># for document in documents:<br>#     print(document)<br><br>#lazy_load()  延迟流式传输文档<br></code></pre></td></tr></table></figure>
+
+
+
+<h3 id="向量存储"><a href="#向量存储" class="headerlink" title="向量存储"></a>向量存储</h3><p>内部</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">from langchain_community.embeddings import DashScopeEmbeddings<br>from langchain_core.vectorstores import InMemoryVectorStore<br>from langchain_community.document_loaders import  CSVLoader<br><br>loader=CSVLoader(<br>    file_path=&quot;./data/stu.csv&quot;,encoding=&quot;utf-8&quot;<br>)<br><br>documents=loader.load()<br><br>#将文本转换为向量<br>vector_store= InMemoryVectorStore(embedding=DashScopeEmbeddings())<br>#添加文档到向量存储<br>vector_store.add_documents(<br>    documents=documents,<br>    ids=[&#x27;id&#x27;+str(i) for i in range(1,len(documents)+1)]<br>)<br>#删除文档<br>#vector_store.delete(ids=[&quot;id1&quot;])<br>#相似性搜索<br>result=vector_store.similarity_search(&quot;爱好运动&quot;,2)<br>print(result)<br><br></code></pre></td></tr></table></figure>
+
+<p>外部</p>
+<p>导入from langchain_chroma import Chroma</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">from langchain_community.embeddings import DashScopeEmbeddings<br>from langchain_community.document_loaders import  CSVLoader<br>from langchain_chroma import Chroma<br><br><br><br>loader=CSVLoader(<br>    file_path=&quot;./data/stu.csv&quot;,encoding=&quot;utf-8&quot;<br>)<br><br>documents=loader.load()<br><br>vector_store= Chroma(<br>    collect_name=&quot;test&quot;, #当前向量库名<br>    embedding_function=DashScopeEmbeddings(),<br>    persist_directory=&quot;./chroma_db&quot;    #指定数据存放文件夹<br><br>                     )<br>#添加文档到向量存储<br>vector_store.add_documents(<br>    documents=documents,<br>    ids=[&#x27;id&#x27;+str(i) for i in range(1,len(documents)+1)]<br>)<br>#删除文档<br>#vector_store.delete(ids=[&quot;id1&quot;])<br>#相似性搜索<br>result=vector_store.similarity_search(&quot;爱好运动&quot;,2)<br>print(result)<br><br></code></pre></td></tr></table></figure>
+
+
+  </div>
+</article>
+
+
+
+      </div>
+      
+       <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+         
+          <li><a href="/home/">Home</a></li>
+         
+          <li><a href="/about/">About</a></li>
+         
+          <li><a href="/tags">Tags</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="http://github.com/tzvetkov75">Projects</a></li>
+        
+      </ul>
+    </div>
+
+    <div id="toc-footer" style="display: none">
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Agent%E5%BC%80%E5%8F%91"><span class="toc-number">2.</span> <span class="toc-text">Agent开发</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#RAG"><span class="toc-number">2.1.</span> <span class="toc-text">RAG</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#LangChain"><span class="toc-number">2.2.</span> <span class="toc-text">LangChain</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8"><span class="toc-number">2.2.1.</span> <span class="toc-text">文档加载器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%91%E9%87%8F%E5%AD%98%E5%82%A8"><span class="toc-number">2.2.2.</span> <span class="toc-text">向量存储</span></a></li></ol></li></ol></li></ol>
+    </div>
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://q1ng-li.github.io/2026/12/29/blog68/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://q1ng-li.github.io/2026/12/29/blog68/&text=Java安全 Agent"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://q1ng-li.github.io/2026/12/29/blog68/&is_video=false&description=Java安全 Agent"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Java安全 Agent&body=Check out this article: https://q1ng-li.github.io/2026/12/29/blog68/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://q1ng-li.github.io/2026/12/29/blog68/&title=Java安全 Agent"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://q1ng-li.github.io/2026/12/29/blog68/&name=Java安全 Agent&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+      <ul>
+        <li id="toc"><a class="icon" href="#" onclick='$("#toc-footer").toggle();return false;'><i class="fa fa-list fa-lg" aria-hidden="true"></i> TOC</a></li>
+        <li id="share"><a class="icon" href="#" onclick='$("#share-footer").toggle();return false;'><i class="fa fa-share-alt fa-lg" aria-hidden="true"></i> Share</a></li>
+        <li id="top" style="display:none"><a class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a></li>
+        <li id="menu"><a class="icon" href="#" onclick='$("#nav-footer").toggle();return false;'><i class="fa fa-bars fa-lg" aria-hidden="true"></i> Menu</a></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+      
+      <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy; 2027 q1ng
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+         
+          <li><a href="/home/">Home</a></li>
+         
+          <li><a href="/about/">About</a></li>
+         
+          <li><a href="/tags">Tags</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="http://github.com/tzvetkov75">Projects</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+      
+<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- Google Analytics -->
+
+<!-- Disqus Comments -->
+
+
+    </div>
+</body>
+</html>
